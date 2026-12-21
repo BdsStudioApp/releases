@@ -1,5 +1,5 @@
 import { kit, h } from './kit.js';
-import * as coreUi from '../../../core/ui.8741e19bae.js';
+import * as coreUi from '../../../core/ui.0dcb721ccf.js';
 const _o0 = 'bds-ghep-css';
 function ensureCss() {
 if (typeof document === 'undefined' || document.getElementById(_o0)) return;

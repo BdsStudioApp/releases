@@ -1,7 +1,7 @@
 import { kit, h } from './kit.js';
 import { mergeProjects } from './sales.js';
 import * as G from './g4_logic.js';
-import { addDefaults } from '../../../core/xkit.71d637c634.js';
+import { addDefaults } from '../../../core/xkit.ee3cbca905.js';
 try {
 addDefaults({
 'ask.kind.g4_partner': 'Đối tác', 'ask.path.g4_partner': 'customers/g4_doitac?open={id}',

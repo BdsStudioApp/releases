@@ -3,7 +3,7 @@ import * as crm from '../_lib/crm.js';
 import { openImport, canImport } from './import_ui.js';
 import { openConnect, canConnect } from '../_lib/lead_connect_ui.js';
 import * as LP from '../_lib/lead_pool.js';
-import { featureAllowed } from '../../../core/features.281cbd68f0.js';
+import { featureAllowed } from '../../../core/features.ed5d82ff0e.js';
 import * as G4 from '../_lib/g4_logic.js';
 import * as SR from '../_lib/source_roi.js';
 import * as CS from '../_lib/consent.js';

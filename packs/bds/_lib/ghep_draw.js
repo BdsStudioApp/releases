@@ -15,9 +15,9 @@ export function wrapText(ctx, text, maxWidth) {
 const _oc = (s) => ctx.measureText(s).width <= maxWidth;
 const _om = [];
 for (const _on of String(text ?? '').normalize('NFC').split(/\r?\n/)) {
-const _oy = _on.split(/\s+/).filter(Boolean);
+const _oz = _on.split(/\s+/).filter(Boolean);
 let _o5 = '';
-for (let w of _oy) {
+for (let w of _oz) {
 if (_o5 && _oc(_o5 + ' ' + w)) { _o5 += ' ' + w; continue; }
 if (_o5) { _om.push(_o5); _o5 = ''; }
 while (!_oc(w) && w.length > 1) {
@@ -49,7 +49,12 @@ ctx.fill();
 function _ot(getSource, scene) {
 try { const s = typeof getSource === 'function' ? getSource(scene) : null; return s && s.img && s.w > 0 && s.h > 0 ? s : null; } catch { return null; }
 }
-function _o9(ctx, L, W, H, getSource, textAlpha = null) {
+export function sceneTextShown(plan, index) {
+const _ow = !(plan && plan.subtitles && plan.subtitles.on === false);
+if (!_ow || (plan && plan.sceneText === 'all')) return true;
+return (index ?? 0) === 0;
+}
+function _o9(ctx, L, W, H, getSource, textAlpha = null, hideText = false) {
 const _or = L.scene || {};
 const _os = Math.min(W, H);
 const dx = (L.dx || 0) * W, dy = (L.dy || 0) * H;
@@ -72,7 +77,7 @@ ctx.textBaseline = 'middle';
 ctx.fillText(`Thiếu tệp cảnh ${(L.index ?? 0) + 1}`, W / 2 + dx, H / 2 + dy);
 }
 const value = _or.text && typeof _or.text === 'object' ? String(_or.text.value || '').trim() : '';
-if (value && textAlpha !== 0) {
+if (value && !hideText && textAlpha !== 0) {
 if (textAlpha != null) ctx.globalAlpha = Math.max(0, Math.min(1, textAlpha));
 const _oo = Math.round(_os * _o2);
 ctx.font = font(_oo);
@@ -81,16 +86,16 @@ ctx.textBaseline = 'middle';
 const lines = wrapText(ctx, value, W * 0.86).slice(0, _o0);
 const _oi = _oo * 1.25;
 const _o6 = H * (_o3[_or.text.pos] ?? _o3.giua);
-const _oz = _o6 - ((lines.length - 1) * _oi) / 2;
+const _o10 = _o6 - ((lines.length - 1) * _oi) / 2;
 ctx.lineJoin = 'round';
 ctx.lineWidth = Math.max(2, _oo * 0.16);
 ctx.strokeStyle = '#000';
 ctx.shadowColor = 'rgba(0,0,0,0.6)';
 ctx.shadowBlur = _oo * 0.3;
 ctx.shadowOffsetY = _oo * 0.06;
-lines.forEach((l, i) => ctx.strokeText(l, W / 2 + dx, _oz + i * _oi + dy));
+lines.forEach((l, i) => ctx.strokeText(l, W / 2 + dx, _o10 + i * _oi + dy));
 ctx.fillStyle = '#fff';
-lines.forEach((l, i) => ctx.fillText(l, W / 2 + dx, _oz + i * _oi + dy));
+lines.forEach((l, i) => ctx.fillText(l, W / 2 + dx, _o10 + i * _oi + dy));
 }
 ctx.restore();
 }
@@ -101,8 +106,8 @@ const _ok = W * 0.84;
 ctx.save();
 ctx.font = font(_oo, false);
 const raw = String(text).split('\n').map((l) => l.trim()).filter(Boolean);
-const _ox = Math.max(0, ...raw.map((l) => ctx.measureText(l).width));
-if (_ox > _ok) { _oo = Math.max(Math.round(_oo * 0.7), Math.floor((_oo * _ok) / _ox)); ctx.font = font(_oo, false); }
+const _oy = Math.max(0, ...raw.map((l) => ctx.measureText(l).width));
+if (_oy > _ok) { _oo = Math.max(Math.round(_oo * 0.7), Math.floor((_oo * _ok) / _oy)); ctx.font = font(_oo, false); }
 const lines = raw.flatMap((l) => wrapText(ctx, l, _ok)).slice(0, 2);
 if (!lines.length) { ctx.restore(); return; }
 const _oi = _oo * 1.3, pad = _oo * 0.45;
@@ -152,8 +157,8 @@ ctx.globalAlpha = 1;
 ctx.fillStyle = '#000';
 ctx.fillRect(0, 0, W, H);
 const layers = frameAt(plan || {}, t, lay).layers;
-const _ow = textAlphas(layers, lay, t);
-layers.forEach((L, i) => _o9(ctx, L, W, H, getSource, _ow[i]));
+const _ox = textAlphas(layers, lay, t);
+layers.forEach((L, i) => _o9(ctx, L, W, H, getSource, _ox[i], !sceneTextShown(plan, L.index)));
 const _ov = (plan && plan.subtitles) || {};
 if (_ov.on !== false) {
 const list = (opts && opts.cues) || planCues(plan || {}, lay);

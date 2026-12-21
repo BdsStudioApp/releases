@@ -1,7 +1,7 @@
 import { pd, DAY, vnParts, vnDayStart, vnDate } from './core.js';
-const _o3 = r => r && !Number(r.deleted);
+const live = r => r && !Number(r.deleted);
 const num = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) && v !== '' && v !== null ? n : d; };
-const _o6 = n => String(n).padStart(2, '0');
+const _o5 = n => String(n).padStart(2, '0');
 export const REMIND_OPTS = [[1, 'Trước 1 ngày'], [0.125, 'Trước 3 giờ'], [0.0417, 'Trước 1 giờ'], [0, 'Đúng giờ hẹn']];
 export function viewingRow({ id, customer, at, project, projectName = '', place = '', unit = '', note = '', before = 1, now = Date.now() }) {
 if (!customer || !customer.id) throw new Error('Chọn khách');
@@ -14,12 +14,12 @@ updated_at: now, deleted: 0,
 };
 }
 export function viewingsOf(reminders) {
-return (reminders || []).filter(r => _o3(r) && r.kind === 'meeting' && pd(r.data).g2 === 'viewing').map(r => ({ ...r, info: pd(r.data) })).sort((a, b) => num(a.due_at) - num(b.due_at));
+return (reminders || []).filter(r => live(r) && r.kind === 'meeting' && pd(r.data).g2 === 'viewing').map(r => ({ ...r, info: pd(r.data) })).sort((a, b) => num(a.due_at) - num(b.due_at));
 }
 export function weekDays(ms) {
 const start = vnDayStart(ms);
-const _o4 = start - ((vnParts(start).wd + 6) % 7) * DAY;
-return Array.from({ length: 7 }, (_, _o0) => _o4 + _o0 * DAY);
+const _o3 = start - ((vnParts(start).wd + 6) % 7) * DAY;
+return Array.from({ length: 7 }, (_, _o0) => _o3 + _o0 * DAY);
 }
 export function groupByDay(list, days) {
 return days.map(start => ({ start, items: list.filter(v => num(v.due_at) >= start && num(v.due_at) < start + DAY) }));
@@ -28,7 +28,7 @@ export function conflicts(list, at, exceptId, gapMin = 60) {
 return (list || []).filter(v => v.id !== exceptId && !Number(v.done) && Math.abs(num(v.due_at) - at) < gapMin * 60000);
 }
 const _o1 = s => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, m => '\\' + m);
-const _o2 = ms => { const d = new Date(ms); return d.getUTCFullYear() + _o6(d.getUTCMonth() + 1) + _o6(d.getUTCDate()) + 'T' + _o6(d.getUTCHours()) + _o6(d.getUTCMinutes()) + '00Z'; };
+const _o2 = ms => { const d = new Date(ms); return d.getUTCFullYear() + _o5(d.getUTCMonth() + 1) + _o5(d.getUTCDate()) + 'T' + _o5(d.getUTCHours()) + _o5(d.getUTCMinutes()) + '00Z'; };
 export function toIcs(list, now = Date.now()) {
 const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BDS Studio//Lich xem nha//VI', 'CALSCALE:GREGORIAN'];
 for (const v of list) {
@@ -63,7 +63,7 @@ const d = pd(row.data);
 d.steps = (d.steps || []).map(s => (s.id === stepId ? { ...s, done: Number(s.done) ? 0 : 1, at: Number(s.done) ? 0 : now, by: Number(s.done) ? '' : by } : s));
 return JSON.stringify(d);
 }
-export function validLink(_o8) { return /^https:\/\/[^\s<>"]+$/i.test(String(_o8 || '').trim()); }
+export function validLink(_o7) { return /^https:\/\/[^\s<>"]+$/i.test(String(_o7 || '').trim()); }
 export function addFile(row, { label, url, now = Date.now() }) {
 if (!validLink(url)) throw new Error('Link phải bắt đầu bằng https://');
 const d = pd(row.data);
@@ -75,22 +75,22 @@ export const TASK_STATUS = [['todo', 'Cần làm'], ['doing', 'Đang làm'], ['d
 export function taskInfo(t) { const d = pd(t && t.data); return { due: num(d.due), customer_id: d.customer_id || '', priority: d.priority || 'normal', by: d.by || '', note: d.note || '' }; }
 export function canAssignOthers(perms) { return !!(perms && perms.assign); }
 export function taskBuckets(tasks, me, now = Date.now()) {
-const act = (tasks || []).filter(t => _o3(t) && t.kind === 'g2_task');
+const act = (tasks || []).filter(t => live(t) && t.kind === 'g2_task');
 const mine = act.filter(t => t.owner === me);
 const given = act.filter(t => taskInfo(t).by === me && t.owner !== me);
 const overdue = act.filter(t => t.status !== 'done' && taskInfo(t).due && taskInfo(t).due < now);
 return { all: act, mine, given, overdue };
 }
 export function commentsOf(events, objectId) {
-return (events || []).filter(e => _o3(e) && e.type === 'g2_comment' && e.object_id === objectId).sort((a, b) => num(a.at) - num(b.at));
+return (events || []).filter(e => live(e) && e.type === 'g2_comment' && e.object_id === objectId).sort((a, b) => num(a.at) - num(b.at));
 }
 export function mentionIds(text, dir) {
 const out = new Set();
 const s = String(text || '');
-for (const _o8 of dir || []) if (_o8.username && new RegExp('@' + _o8.username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(s)) out.add(_o8.id);
+for (const _o7 of dir || []) if (_o7.username && new RegExp('@' + _o7.username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(s)) out.add(_o7.id);
 return [...out];
 }
-export function quarterOf(ms) { const _o5 = vnParts(ms); const q = Math.floor((_o5.m - 1) / 3) + 1; return { y: _o5.y, q, label: 'Quý ' + q + '/' + _o5.y }; }
+export function quarterOf(ms) { const _o4 = vnParts(ms); const q = Math.floor((_o4.m - 1) / 3) + 1; return { y: _o4.y, q, label: 'Quý ' + q + '/' + _o4.y }; }
 export function assetCalc(a) {
 const area = num(a.area);
 const buy = num(a.buy_price);
@@ -108,9 +108,9 @@ for (const _o0 of a.infra || []) if (_o0 && _o0.text && !validLink(_o0.url)) out
 return out;
 }
 export function latestObs(obs, projectId) {
-const _o7 = kind => (obs || []).filter(o => _o3(o) && o.kind === 'g2_mkt' && o.project === projectId && pd(o.data).type === kind)
+const _o6 = kind => (obs || []).filter(o => live(o) && o.kind === 'g2_mkt' && o.project === projectId && pd(o.data).type === kind)
 .map(o => ({ ...pd(o.data), id: o.id, at: num(pd(o.data).at) || num(o.updated_at) })).sort((a, b) => b.at - a.at)[0] || null;
-return { price: _o7('gia_ban'), rent: _o7('gia_thue'), infra: _o7('ha_tang'), progress: _o7('tien_do') };
+return { price: _o6('gia_ban'), rent: _o6('gia_thue'), infra: _o6('ha_tang'), progress: _o6('tien_do') };
 }
 export function reportModel(c, assets, { now = Date.now(), money, projectName = x => x, me = {} } = {}) {
 const q = quarterOf(now);

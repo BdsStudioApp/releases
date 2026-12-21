@@ -17,7 +17,6 @@
     "characters",
     "ideas",
     "market",
-    "staff",
     "inbox",
     "landing_builder",
     "trang_cua_toi",
@@ -121,14 +120,6 @@
       "video_only": true,
       "desktop_only": true,
       "video_online": true
-    },
-    "staff": {
-      "title": "Nhân viên AI",
-      "icon": "🧑‍💼",
-      "screen": "home",
-      "order": 15,
-      "requires": "video",
-      "pack": "video"
     },
     "market": {
       "title": "Lấy tin Bất động sản mới",
@@ -611,21 +602,27 @@
     {
       "id": "video",
       "kind": "optional",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "status": "thu_nghiem",
       "modules": [
         "ideas",
         "characters",
         "g5_dandan",
         "g5_can3d",
-        "g5_noithat",
-        "staff"
+        "g5_noithat"
       ],
       "features": [
         "brief_video",
         "ideas21h"
       ],
       "changelog": [
+        {
+          "version": "1.5.0",
+          "date": "2026-11-22",
+          "items": [
+            "Gỡ Nhân viên AI – đội AI làm việc nội bộ nay ở Gói Công ty AI; nhân viên, phòng, trí nhớ, kỹ năng và việc cũ vẫn giữ trong dữ liệu"
+          ]
+        },
         {
           "version": "1.4.0",
           "date": "2026-11-21",
@@ -736,6 +733,7 @@
     "g4_phaply": "catalog",
     "g4_giucho": "g4_doitac",
     "g4_congtruong": "catalog",
-    "calendar": "ideas"
+    "calendar": "ideas",
+    "staff": "cty"
   }
 }

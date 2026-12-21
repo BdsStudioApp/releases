@@ -1,8 +1,380 @@
 {
-  "web": "1.1.16",
+  "web": "1.1.47",
   "gas": "1.1.0",
   "engine": "1.0.6",
   "notes": [
+    {
+      "version": "1.1.47",
+      "date": "2026-12-21",
+      "text": "🔒 Mọi ô mật khẩu có nút **Hiện/Ẩn** (biểu tượng mắt, chạy cả điện thoại): xem lại chữ vừa gõ, không phải gõ lại từ đầu; Ô xác nhận đổi tên thành **\"Nhập lại mật khẩu ở trên\"**, chữ mờ gợi ý \"Gõ lại đúng mật khẩu vừa tạo\" (trước khách hiểu nhầm là phải tạo thêm một mật khẩu nữa); Báo ngay dưới ô Nhập lại: khớp thì **✓ Khớp với mật khẩu trên**; chưa khớp thì viền đỏ + \"Chưa khớp với mật khẩu trên\". Đang gõ dở thì chưa báo đỏ. Bấm gửi khi chưa khớp: giữ nguyên chữ ở cả 2 ô, đưa con trỏ về ô Nhập lại để sửa đúng chỗ sai; …",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "fix": [
+          {
+            "text": "🔒 Mọi ô mật khẩu có nút **Hiện/Ẩn** (biểu tượng mắt, chạy cả điện thoại): xem lại chữ vừa gõ, không phải gõ lại từ đầu.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Ô xác nhận đổi tên thành **\"Nhập lại mật khẩu ở trên\"**, chữ mờ gợi ý \"Gõ lại đúng mật khẩu vừa tạo\" (trước khách hiểu nhầm là phải tạo thêm một mật khẩu nữa).",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Báo ngay dưới ô Nhập lại: khớp thì **✓ Khớp với mật khẩu trên**; chưa khớp thì viền đỏ + \"Chưa khớp với mật khẩu trên\". Đang gõ dở thì chưa báo đỏ. Bấm gửi khi chưa khớp: giữ nguyên chữ ở cả 2 ô, đưa con trỏ về ô Nhập lại để sửa đúng chỗ sai.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Áp dụng ở mọi màn có cặp mật khẩu: tạo tài khoản lúc cài, quên mật khẩu, bắt buộc đổi mật khẩu tạm, nhận lời mời nhân viên, Cài đặt › Bảo mật › Đổi mật khẩu.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.36",
+      "date": "2026-11-24",
+      "text": "La bàn phong thuỷ: bỏ nút \"Bật camera ngắm\" – camera không giúp đo hướng (hướng lấy từ cảm biến la bàn của điện thoại), bỏ cho gọn; màn cũng không còn xin quyền camera.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "change": [
+          {
+            "text": "La bàn phong thuỷ: bỏ nút \"Bật camera ngắm\" – camera không giúp đo hướng (hướng lấy từ cảm biến la bàn của điện thoại), bỏ cho gọn; màn cũng không còn xin quyền camera.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.34",
+      "date": "2026-11-23",
+      "text": "La bàn phong thuỷ › Luận giải hướng nhà: thêm ô **Loại nhà – Chung cư / Nhà đất** (mặc định Chung cư). Chung cư chỉ gợi ý việc làm được mà không sửa kết cấu (hướng đầu giường, chọn phòng cho ai, bàn làm việc, sofa, lối vào, màu rèm thảm; bếp chỉ chỉnh nếu thiết kế cho phép; mẹo chọn căn theo cửa/ban công). Nhà đất mới gợi ý cửa/cổng, bếp, cầu thang. Câu tóm lại nói thật và nhẹ nhàng, không hứa hẹn.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "change": [
+          {
+            "text": "La bàn phong thuỷ › Luận giải hướng nhà: thêm ô **Loại nhà – Chung cư / Nhà đất** (mặc định Chung cư). Chung cư chỉ gợi ý việc làm được mà không sửa kết cấu (hướng đầu giường, chọn phòng cho ai, bàn làm việc, sofa, lối vào, màu rèm thảm; bếp chỉ chỉnh nếu thiết kế cho phép; mẹo chọn căn theo cửa/ban công). Nhà đất mới gợi ý cửa/cổng, bếp, cầu thang. Câu tóm lại nói thật và nhẹ nhàng, không hứa hẹn.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.33",
+      "date": "2026-11-23",
+      "text": "Cập nhật dự án, bảng lãi vay qua AI: AI dự phòng tìm trên mạng không còn báo \"yêu cầu chưa hợp lệ (mã 400)\"; nút và dòng giới thiệu ghi đúng AI đang chạy; Công ty AI: việc cần thông tin mới (cập nhật dự án, tin, giá, tiến độ, pháp lý, thị trường…) nay tìm trên mạng và ghi nguồn từng ý, cuối bài có danh sách \"Nguồn tra web\"; Công ty AI: các phòng không còn dừng với \"AI chưa trả lời được\" khi khoá Gemini hết tiền mà anh/chị đã kết nối AI dự phòng; …",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "fix": [
+          {
+            "text": "Cập nhật dự án, bảng lãi vay qua AI: AI dự phòng tìm trên mạng không còn báo \"yêu cầu chưa hợp lệ (mã 400)\"; nút và dòng giới thiệu ghi đúng AI đang chạy.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Công ty AI: việc cần thông tin mới (cập nhật dự án, tin, giá, tiến độ, pháp lý, thị trường…) nay tìm trên mạng và ghi nguồn từng ý, cuối bài có danh sách \"Nguồn tra web\".",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Công ty AI: các phòng không còn dừng với \"AI chưa trả lời được\" khi khoá Gemini hết tiền mà anh/chị đã kết nối AI dự phòng.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Công ty AI: tin hiển thị chữ đậm, gạch đầu dòng, link bấm được; nhóm có phòng/nhân viên đang tắt thì nói rõ tên và chỗ bật.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Video AI › Bản đồ quy hoạch, metro: AI trả tên địa điểm theo nhiều kiểu (tuyến viết một dòng \"A → B\", có hoặc thiếu tỉnh/thành, câu trả lời bị cắt) nay đều đọc được và tra bản đồ ngay; tên thiếu tỉnh/thành được tự thêm thành phố nêu trong bài.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Kết nối › Khoá AI Gemini: khoá trả trước hết tiền nay ghi rõ \"Khoá Gemini hết tiền nạp trước – nạp thêm tại Google AI Studio\" kèm link bấm được.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Khoá đã lưu hiện 4 ký tự cuối (vd \"••••AbCd đã lưu\") để anh/chị biết đang dùng khoá nào; nút con mắt chỉ hiện khi ô đang có chữ.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Ngân sách AI: thêm ô \"Khoá Gemini đã bật thanh toán / nạp tiền trước\" – đánh dấu thì tiền Gemini được tính vào trần tháng để app báo trước khi hết tiền; chưa đánh dấu vẫn thấy số ước tính \"nếu khoá trả phí\".",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.32",
+      "date": "2026-11-23",
+      "text": "La bàn phong thuỷ › Luận giải hướng nhà: giữ hướng và nhập ngày sinh là có ngay lời luận giải soạn sẵn, không tốn phí – hướng hợp thì báo hợp; chưa hợp thì nói nhẹ nhàng kèm cách bố trí giường, bếp, bàn làm việc, lối vào, màu sắc, vật phẩm để khách yên tâm; có nút chép lời luận giải và luận giải chi tiết bằng AI (báo phí trước); La bàn phong thuỷ: nút \"Giữ hướng này\" khoá được số độ đang đo – la bàn đứng lại, hiện rõ hướng đã giữ, có nút \"Bỏ giữ – đo lại\".",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "new": [
+          {
+            "text": "La bàn phong thuỷ › Luận giải hướng nhà: giữ hướng và nhập ngày sinh là có ngay lời luận giải soạn sẵn, không tốn phí – hướng hợp thì báo hợp; chưa hợp thì nói nhẹ nhàng kèm cách bố trí giường, bếp, bàn làm việc, lối vào, màu sắc, vật phẩm để khách yên tâm; có nút chép lời luận giải và luận giải chi tiết bằng AI (báo phí trước).",
+            "parts": [
+              "web"
+            ]
+          }
+        ],
+        "fix": [
+          {
+            "text": "La bàn phong thuỷ: nút \"Giữ hướng này\" khoá được số độ đang đo – la bàn đứng lại, hiện rõ hướng đã giữ, có nút \"Bỏ giữ – đo lại\".",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.30",
+      "date": "2026-11-23",
+      "text": "La bàn phong thuỷ › Lá số tử vi: chọn giờ sinh là app lập lá số 12 cung ngay trên máy, không tốn phí – Mệnh, Thân, Cục, bản mệnh, 14 chính tinh, Tứ hoá, các phụ tinh chính, Tuần – Triệt, đại vận, tiểu hạn; xem gọn trên điện thoại, tải ảnh lá số để gửi khách, có nút luận giải bằng AI (báo phí trước). Lá số chỉ mang tính tham khảo; La bàn phong thuỷ: nhập ngày/tháng/năm sinh dương lịch, app tự đổi sang âm lịch và tính đúng năm âm theo ngày Tết từng năm – không cần tích \"sinh trước Tết\" nữa.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "new": [
+          {
+            "text": "La bàn phong thuỷ › Lá số tử vi: chọn giờ sinh là app lập lá số 12 cung ngay trên máy, không tốn phí – Mệnh, Thân, Cục, bản mệnh, 14 chính tinh, Tứ hoá, các phụ tinh chính, Tuần – Triệt, đại vận, tiểu hạn; xem gọn trên điện thoại, tải ảnh lá số để gửi khách, có nút luận giải bằng AI (báo phí trước). Lá số chỉ mang tính tham khảo.",
+            "parts": [
+              "web"
+            ]
+          }
+        ],
+        "change": [
+          {
+            "text": "La bàn phong thuỷ: nhập ngày/tháng/năm sinh dương lịch, app tự đổi sang âm lịch và tính đúng năm âm theo ngày Tết từng năm – không cần tích \"sinh trước Tết\" nữa.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.29",
+      "date": "2026-11-23",
+      "text": "AI: khoá Gemini hết tiền (khoá trả trước hết tín dụng) nay được nhận đúng – app tự dùng AI dự phòng anh/chị đã kết nối ở mọi chức năng AI, kể cả Cập nhật bảng lãi vay, thuế, tin thị trường qua AI và tìm thông tin dự án (vẫn tìm trên mạng, vẫn ghi nguồn); Lỗi AI báo bằng tiếng Việt, không còn hiện nguyên văn tiếng Anh; dòng chi phí ước tính không còn ghi \"0 USD – miễn phí\" khi khoá đã hết tiền; Video AI › Bản đồ quy hoạch, metro: dán link bài báo bấm Tìm nay ra tên địa điểm (dùng cả tiêu đề trong link; AI chưa trả được thì app tự rút địa danh để anh/chị sửa).",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "fix": [
+          {
+            "text": "AI: khoá Gemini hết tiền (khoá trả trước hết tín dụng) nay được nhận đúng – app tự dùng AI dự phòng anh/chị đã kết nối ở mọi chức năng AI, kể cả Cập nhật bảng lãi vay, thuế, tin thị trường qua AI và tìm thông tin dự án (vẫn tìm trên mạng, vẫn ghi nguồn).",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Lỗi AI báo bằng tiếng Việt, không còn hiện nguyên văn tiếng Anh; dòng chi phí ước tính không còn ghi \"0 USD – miễn phí\" khi khoá đã hết tiền.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Video AI › Bản đồ quy hoạch, metro: dán link bài báo bấm Tìm nay ra tên địa điểm (dùng cả tiêu đề trong link; AI chưa trả được thì app tự rút địa danh để anh/chị sửa).",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.28",
+      "date": "2026-11-23",
+      "text": "Cập nhật nhỏ bên trong app, cách dùng không đổi.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "change": [
+          {
+            "text": "Cập nhật nhỏ bên trong app, cách dùng không đổi.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.25",
+      "date": "2026-11-23",
+      "text": "Cập nhật nhỏ bên trong app, cách dùng không đổi.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "change": [
+          {
+            "text": "Cập nhật nhỏ bên trong app, cách dùng không đổi.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.24",
+      "date": "2026-11-22",
+      "text": "Cập nhật nhỏ bên trong app, cách dùng không đổi.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "change": [
+          {
+            "text": "Cập nhật nhỏ bên trong app, cách dùng không đổi.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.23",
+      "date": "2026-11-22",
+      "text": "AI: khi Gemini hết hạn mức hoặc hết tiền, app báo rõ và tự dùng AI dự phòng anh/chị đã kết nối; chưa có thì hướng dẫn nạp thêm hoặc kết nối ở Cài đặt › Kết nối.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "new": [
+          {
+            "text": "AI: khi Gemini hết hạn mức hoặc hết tiền, app báo rõ và tự dùng AI dự phòng anh/chị đã kết nối; chưa có thì hướng dẫn nạp thêm hoặc kết nối ở Cài đặt › Kết nối.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.22",
+      "date": "2026-11-22",
+      "text": "Hộp hỏi xác nhận đóng bằng phím Esc hoặc dấu ✕ được tính là Huỷ – nút anh/chị vừa bấm không còn bị đứng.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "fix": [
+          {
+            "text": "Hộp hỏi xác nhận đóng bằng phím Esc hoặc dấu ✕ được tính là Huỷ – nút anh/chị vừa bấm không còn bị đứng.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.21",
+      "date": "2026-11-22",
+      "text": "Ghép clip: bật phụ đề thì chữ trên cảnh không còn lặp lại lời đọc; giọng đọc không còn bị lặp đuôi câu.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "fix": [
+          {
+            "text": "Ghép clip: bật phụ đề thì chữ trên cảnh không còn lặp lại lời đọc; giọng đọc không còn bị lặp đuôi câu.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.20",
+      "date": "2026-11-22",
+      "text": "Trình tạo landing hiện lại danh sách trang đã làm; Trên điện thoại, thông báo nhỏ không còn che đầu hộp thoại; Kiểm tra toàn bộ gọn hơn: bỏ dòng và thẻ mời cài bộ cài trên máy tính đã ngừng dùng. Phòng ban vẫn ở Nhân sự.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "fix": [
+          {
+            "text": "Trình tạo landing hiện lại danh sách trang đã làm.",
+            "parts": [
+              "web"
+            ]
+          },
+          {
+            "text": "Trên điện thoại, thông báo nhỏ không còn che đầu hộp thoại.",
+            "parts": [
+              "web"
+            ]
+          }
+        ],
+        "change": [
+          {
+            "text": "Kiểm tra toàn bộ gọn hơn: bỏ dòng và thẻ mời cài bộ cài trên máy tính đã ngừng dùng. Phòng ban vẫn ở Nhân sự.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.1.19",
+      "date": "2026-11-22",
+      "text": "Bỏ chức năng Nhân viên AI ở Gói 4 · Video & Nội dung. Nhân viên, phòng và việc cũ vẫn giữ trong Sheet của anh/chị; ô Dán tin khách ở Việc cần duyệt vẫn nhận diện tin và gợi ý phương án trả lời mẫu.",
+      "parts": [
+        "web"
+      ],
+      "sections": {
+        "change": [
+          {
+            "text": "Bỏ chức năng Nhân viên AI ở Gói 4 · Video & Nội dung. Nhân viên, phòng và việc cũ vẫn giữ trong Sheet của anh/chị; ô Dán tin khách ở Việc cần duyệt vẫn nhận diện tin và gợi ý phương án trả lời mẫu.",
+            "parts": [
+              "web"
+            ]
+          }
+        ]
+      }
+    },
     {
       "version": "1.1.16",
       "date": "2026-11-21",
@@ -1365,8 +1737,8 @@
     }
   ],
   "sha256": {
-    "downloads/TatCa.gs": "543c74f330c9218f09e344188a5e84aae49865495887e0b7d2486341cf1c731a"
+    "downloads/TatCa.gs": "100678a6f5c05e3e8f14e3fd1e4fa78e169392911037f73a5b89eb2d4e32ee5a"
   },
-  "tatca_sha256": "543c74f330c9218f09e344188a5e84aae49865495887e0b7d2486341cf1c731a",
-  "gas_sha256": "543c74f330c9218f09e344188a5e84aae49865495887e0b7d2486341cf1c731a"
+  "tatca_sha256": "100678a6f5c05e3e8f14e3fd1e4fa78e169392911037f73a5b89eb2d4e32ee5a",
+  "gas_sha256": "100678a6f5c05e3e8f14e3fd1e4fa78e169392911037f73a5b89eb2d4e32ee5a"
 }

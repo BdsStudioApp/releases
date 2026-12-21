@@ -5,18 +5,21 @@
   "screen.customers": "Khách hàng",
   "screen.sales": "Báo giá & Dự án",
   "screen.content": "Video & Ý tưởng",
+  "screen.cty": "Công ty AI",
   "screen.inbox": "Việc cần duyệt",
   "screen.settings": "Cài đặt",
   "screen.home.sub": "Khách mới, lịch hẹn và việc cần làm hôm nay",
   "screen.customers.sub": "Hồ sơ khách, chăm sóc, nhắc việc và thị trường",
   "screen.sales.sub": "Thông tin dự án, báo giá và máy tính vay",
   "screen.content.sub": "Ý tưởng, Video AI và nhân vật",
+  "screen.cty.sub": "Các phòng AI soạn tin nháp, anh/chị duyệt rồi tự gửi",
   "screen.inbox.sub": "Khách mới, tin Zalo nháp và việc chờ anh/chị duyệt",
   "screen.settings.sub": "Hồ sơ môi giới, bảo mật và kết nối",
   "nav.home": "Bảng tin",
   "nav.customers": "Khách",
   "nav.sales": "Báo giá",
   "nav.content": "Video",
+  "nav.cty": "Công ty AI",
   "nav.inbox": "Việc cần duyệt",
   "nav.settings": "Cài đặt",
   "set.profile.title": "Chức danh",
@@ -26,6 +29,7 @@
   "help.screen.customers": "Quản lý khách hàng: tìm nhanh, gọi hoặc nhắn Zalo một chạm, ghi chú và đặt nhắc việc.",
   "help.screen.sales": "Tra thông tin dự án (bảng hàng), lưu phiếu tính giá vào hồ sơ khách và tính khoản vay.",
   "help.screen.content": "Thu thập ý tưởng nội dung, tạo clip bằng AI online (Ý tưởng & Video AI), và thư viện nhân vật cho kênh.",
+  "help.screen.cty": "Công ty AI (gói thử nghiệm): 5 phòng AI (Chăm khách, Kinh doanh, Bảng hàng, Marketing, Landing) tự soi dữ liệu, AI soạn nháp; anh/chị đọc lại rồi tự gửi, tự đăng. Phòng & nhân viên để bật/tắt phòng, thêm nhân viên. Công ty AI không tự nhắn khách.",
   "help.screen.inbox": "Việc đang chờ anh/chị xem lại: khách mới, tin Zalo nháp và việc máy làm sẵn. Mở từ thẻ Cần anh/chị xử lý ở Bảng tin.",
   "help.screen.settings": "Thông tin môi giới, giao diện, bảo mật, kết nối máy chủ và trợ lý AI.",
   "help.profile": "Tên, chức danh, số CCHN và số điện thoại dùng để ký tên trên báo giá và tin nhắn gửi khách. Chỉ lưu trong dữ liệu riêng của anh/chị.",
@@ -45,8 +49,7 @@
     "báo giá;lập báo giá;làm báo giá|sales/quote|project=project,type=variant,customer=customer",
     "tính vay;máy tính vay;khoản vay|sales/loan|project=project",
     "thêm khách;khách mới|customers/customers?new=1|",
-    "bảng hàng|sales/catalog|open=project",
-    "nhân viên ai;nhân viên;phòng ban;kỹ năng ai|home/staff|"
+    "bảng hàng|sales/catalog|open=project"
   ],
   "ask.strip": [
     "khách hàng",
@@ -82,8 +85,6 @@
   "ask.modes": [
     "app|Việc trong app|Chỉ hướng dẫn làm trong app BDS Studio: nêu đúng tên chức năng, màn và nút có trong danh sách chức năng; cần mở giúp thì dùng dòng @route: open <mã>."
   ],
-  "ask.delegate.module": "staff",
-  "ask.delegate.path": "home/staff",
   "ask.delegate.kw": [
     "@mode:zalo",
     "soạn",
@@ -121,7 +122,7 @@
     "Trợ lý AI: Gemini, Claude API (tắt sẵn) – AI online, trả phí riêng theo gói của hãng; chưa nối AI nào thì ẩn nút AI, nút Làm bằng Claude/Gemini qua chat luôn có"
   ],
   "xpack.video.title": "Video & Nội dung",
-  "xpack.video.desc": "Ý tưởng & Video AI (online), nhân vật, Căn hộ 3D, dự toán nội thất, Nhân viên AI",
+  "xpack.video.desc": "Ý tưởng & Video AI (online), nhân vật, Căn hộ 3D, dự toán nội thất",
   "xpack.video.items": [
     "Ý tưởng & Video AI: nguồn ý tưởng, chấm điểm, nhắc 21h duyệt → \"Làm video AI từ ý tưởng này\"",
     "Video AI (thử nghiệm): hỏi \"Anh/chị muốn làm video dạng nào?\" – Phân tích thị trường (số trong link hoặc hỏi Gemini lấy số mới, có nguồn), Quy hoạch, metro (vẽ từ dữ liệu OpenStreetMap), Giới thiệu căn hộ (nhân vật ảo đi dạo trong căn); Gemini tạo ảnh nhân vật xem trước; clip qua Flow tay hoặc Veo bằng khoá Gemini (báo chi phí trước); bộ mảnh ghép CapCut",
@@ -129,8 +130,7 @@
     "Phần video ở Bảng tin (chủ đề đáng làm video) và báo cáo 7h",
     "Nhân vật dẫn: nhân vật giới thiệu dự án hoặc dẫn tour căn 3D – lời nhắn từng cảnh, lời đọc",
     "Căn hộ 3D từ layout mặt bằng: từ tổng quan dự án đến từng căn, nội thất 3D (chỉ dùng trên máy tính)",
-    "Dự toán nội thất theo phong cách và mức đầu tư, xuất PDF (chỉ dùng trên máy tính)",
-    "Nhân viên AI: nhân viên AI theo mảng + phòng ban, kỹ năng, trí nhớ – kết quả vào Việc cần duyệt (Bảng tin), chạy bằng AI online"
+    "Dự toán nội thất theo phong cách và mức đầu tư, xuất PDF (chỉ dùng trên máy tính)"
   ],
   "xpack.leads.title": "Tìm khách online",
   "xpack.leads.desc": "Nguồn khách đều đặn, đo được chi phí",
@@ -149,7 +149,7 @@
   "xpack.closing.desc": "Tư vấn rõ ràng trước và trong buổi xem, con số chắc, hồ sơ gọn tới khi bàn giao",
   "xpack.closing.items": [
     "Hướng nắng theo giờ và mùa, bóng che, tầm nhìn theo tầng (ảnh view thật do anh/chị chụp đính kèm)",
-    "La bàn phong thuỷ bằng camera, xem hợp tuổi; phiếu phong thuỷ ghi \"Ảnh minh hoạ\"",
+    "La bàn phong thuỷ bằng cảm biến điện thoại, xem hợp tuổi; phiếu phong thuỷ ghi \"Ảnh minh hoạ\"",
     "So sánh ngân hàng: lãi ưu đãi, thả nổi, biên độ, phí trả trước hạn",
     "Bài toán đầu tư cho thuê: lợi suất, thuê so với trả nợ, hoà vốn",
     "Hồ sơ giao dịch: giấy tờ từng bước tới khi bàn giao"
@@ -187,10 +187,9 @@
     "act_video_map|nut|Video bản đồ quy hoạch, metro|content/ideas?tab=video&fn=map|Dán link về khu, tuyến metro, đường mới → AI rút tên địa điểm → app tra toạ độ và vẽ bản đồ từ dữ liệu OpenStreetMap → hỏi \"Đúng khu này chưa?\" → anh/chị duyệt → nhân vật hoặc không người. Không lấy được bản đồ thì tải ảnh bản đồ lên hoặc nhập tay.|Link bài báo hoặc chủ đề; sửa tên địa điểm nếu cần.|Bản đồ nhỏ có ghi công OpenStreetMap; dàn cảnh, prompt tổng; ảnh bản đồ trong bộ mảnh CapCut.|Chỉ dùng trên máy tính (Windows/Mac) – điện thoại, máy tính bảng không hiện. Gemini/Flow trả phí riêng theo gói của Google.|video bản đồ;video bản đồ dự án;bản đồ kết nối;video vị trí dự án;bản đồ quy hoạch;video metro;video tuyến metro;bản đồ tiện ích|Video & Ý tưởng → Ý tưởng & Video AI → Video AI → Bản đồ quy hoạch, metro",
     "market||||Lấy tin bất động sản mới từ các báo uy tín (RSS qua máy chủ), lọc theo địa phương; danh sách tiêu đề mới nhất trước, bấm là mở bài gốc, có Tóm tắt. Không dùng AI.|Chọn Tỉnh/Thành (mặc định Hà Nội, có Cả nước), khu vực trong tỉnh hoặc gõ tên địa phương rồi bấm Lấy tin.|Danh sách tiêu đề tin kèm nguồn, giờ, địa phương khớp; mở bài gốc ở tab mới.||lấy tin bất động sản mới;tin bất động sản mới;tin bđs mới;tin nhà đất;tin mới theo khu vực;tin mới theo địa phương;tin theo tỉnh;tin thị trường;phân tích thị trường;bản tin thị trường",
     "dago_calendar|go|Lịch & Đăng (đã gỡ)|content/ideas|Chức năng này đã gỡ. Ý tưởng và clip AI làm ở Video & Ý tưởng → Ý tưởng & Video AI; anh/chị tự đăng bài trên TikTok/Reels/YouTube.|Không cần nhập – dữ liệu cũ vẫn giữ trong app|Mở màn gần nhất còn dùng được||lịch đăng;lịch & đăng;lịch và đăng;lên lịch đăng;gói đăng;tạo gói đăng;đăng tiktok;đăng reels;lịch nội dung;giờ vàng|",
-    "staff||||Nhân viên AI theo mảng (chăm sóc khách, nội dung, bán hàng, thị trường, quảng cáo) + phòng ban + kỹ năng + trí nhớ. App học từ chỗ anh/chị sửa.|Việc cần làm bằng lời thường (vd soạn tin, viết bài); chọn nhân viên hoặc phòng.|Kết quả vào Việc cần duyệt (Bảng tin) – không tự gửi khách, không tự đăng.|Chạy bằng AI online (Gemini hoặc Claude API); tài khoản cần quyền làm nội dung.|nhân viên ai;nhân viên & phòng;nhân viên ảo;đội ai;nhân viên",
     "inbox||||Mọi thứ cần anh/chị quyết: khách mới, tin Zalo nháp và việc máy làm sẵn chờ duyệt. Mở từ thẻ \"Cần anh/chị xử lý\" ở Bảng tin.|Không cần nhập – việc máy làm sẵn đổ về đây.|Duyệt / Sửa / Bỏ từng mục; duyệt xong mới gửi hoặc đăng.||chờ duyệt;duyệt;việc chờ duyệt;hộp duyệt;kết quả nhân viên",
     "landing_builder||||Tạo trang landing cho dự án theo mẫu (dự án, ký gửi, sự kiện, trang cá nhân), tự điền từ Thông tin dự án; đăng bằng Xuất bản nhanh, tải gói .zip, hoặc Cách 3 – \"Đăng lên địa chỉ app của tôi\".|Dự án trong Thông tin dự án, ảnh, thông tin, khoảng cách đã kiểm tra, tài liệu (tuỳ chọn).|Trang landing; khách để lại số về thẳng app + Telegram.|Gói Cơ bản tạo và đăng được 1 landing.|landing;trang landing;trình tạo landing;tạo landing;tạo trang;trang đích;website dự án",
-    "packs||||Gói Cơ bản luôn có và đủ cho việc hằng ngày. Các gói mở rộng sẽ lần lượt ra mắt: gói nào người bán mở (trải nghiệm hoặc đang bán) sẽ hiện thẻ ở đây để cài, bật/tắt cho cả công ty. Tắt hoặc gỡ chỉ ẩn menu, dữ liệu giữ nguyên.|Chọn gói, bấm Cài rồi bật công tắc.|Menu của gói hiện ra cho mọi người trong công ty.|Chỉ Chủ (Quản trị) cài, bật hoặc tắt gói.|gói chức năng;cài gói;bật gói;tắt gói;gói mở rộng;thêm gói;gỡ gói",
+    "packs||||Gói Cơ bản luôn có và đủ cho việc hằng ngày. Các gói mở rộng sẽ lần lượt ra mắt: gói nào người bán mở (trải nghiệm hoặc đang bán) sẽ hiện thẻ ở đây để cài, bật/tắt cho cả công ty. Tắt hoặc gỡ chỉ ẩn menu, dữ liệu giữ nguyên. Gói Công ty AI (thử nghiệm) mặc định chưa cài – Chủ tự cài khi cần.|Chọn gói, bấm Cài rồi bật công tắc.|Menu của gói hiện ra cho mọi người trong công ty.|Chỉ Chủ (Quản trị) cài, bật hoặc tắt gói.|gói chức năng;cài gói;bật gói;tắt gói;gói mở rộng;thêm gói;gỡ gói",
     "g1_banks||||So khoản vay giữa các ngân hàng: lãi ưu đãi, thả nổi, biên độ, phí trả trước hạn – tham khảo.|Bảng lãi nhập tay hoặc cập nhật qua AI (ghi ngày, nguồn).|Bảng so sánh ngân hàng để tư vấn khách.||so sánh ngân hàng;lãi ngân hàng;ngân hàng nào;biên độ;phí trả trước hạn",
     "dago_g1_policycalc|go|Chính sách nâng cao & tài liệu (đã gỡ)|sales/quote|Chức năng này đã gỡ. Anh/chị chụp phiếu tính giá ở Báo giá & Dự án → Báo giá.|Không cần nhập – dữ liệu cũ vẫn giữ trong app|Mở màn gần nhất còn dùng được||chính sách nâng cao;giá thực;so phương án;kho tài liệu;in chìm|",
     "dago_g1_policywatch|go|Theo dõi chính sách (đã gỡ)|home/brief|Chức năng này đã gỡ. Chính sách cũ vẫn giữ trong app.|Không cần nhập – dữ liệu cũ vẫn giữ trong app|Mở màn gần nhất còn dùng được||theo dõi chính sách;so chính sách;báo khách chính sách mới;chính sách cũ|",
@@ -232,13 +231,13 @@
     "set_security||||Đổi mật khẩu, khoá màn hình tự động, xác thực 2 lớp; mỗi tài khoản 1 máy tính + 1 điện thoại – đổi máy thì xác nhận bằng mã email.|Mật khẩu cũ/mới, số phút tự khoá.|Tài khoản an toàn hơn; thu hồi máy lạ.||bảo mật;đổi mật khẩu;mật khẩu;khoá màn hình;thiết bị;xác thực 2 lớp;đăng xuất máy khác",
     "set_users||||Thêm nhân viên thật, chọn vai trò (Quản lý, Sale, CTV), cấp mật khẩu tạm, khoá tài khoản.|Tên đăng nhập, họ tên, vai trò.|Tài khoản đăng nhập cho nhân viên; nhật ký thao tác.|Chỉ Chủ app.|người dùng;thêm người dùng;tài khoản nhân viên;phân quyền;vai trò;thêm sale;cấp tài khoản",
     "set_mytg||||Mỗi người tạo bot Telegram riêng để nhận báo khi được chia khách hoặc có việc.|Mã bot từ @BotFather.|Tin báo Telegram cho riêng mình.||telegram của tôi;bot telegram riêng",
-    "set_ai||||Chọn AI online cho từng việc: Gemini (mặc định, có gói miễn phí theo hãng), Claude API, Claude/Gemini qua chat.|Chọn nhà cung cấp cho từng việc.|Trợ lý và nhân viên AI chạy bằng AI đã chọn.||bộ chọn ai;chọn ai;ai online;nhà cung cấp ai;cài ai",
+    "set_ai||||Chọn AI online cho từng việc: Gemini (mặc định, có gói miễn phí theo hãng), Claude API, Claude/Gemini qua chat.|Chọn nhà cung cấp cho từng việc.|Trợ lý AI chạy bằng AI đã chọn.||bộ chọn ai;chọn ai;ai online;nhà cung cấp ai;cài ai",
     "set_budget||||Chi phí AI cộng dồn theo tháng và trần chi phí; vượt trần chỉ còn lựa chọn miễn phí.|Trần chi phí mỗi tháng.|Bảng chi phí theo nhà cung cấp.||ngân sách;chi phí ai;trần chi phí;tiền ai",
     "set_storage||||Dung lượng Google Drive cho ảnh/video và bộ nhớ trình duyệt để làm việc ngoại tuyến.|Không cần nhập.|Số liệu dung lượng đã dùng.||dung lượng;dung lượng drive;drive đầy;bộ nhớ máy",
     "set_selftest||||Kiểm tra nhanh các thành phần của app; dấu ✗ cho biết phần cần xem lại.|Bấm chạy kiểm tra.|Danh sách ✓/✗ từng phần.||tự kiểm tra;kiểm tra app;chẩn đoán;app chạy đúng không",
     "set_version||||Xem phiên bản, có bản mới thì bấm cập nhật.|Không cần nhập.|App lên bản mới.||phiên bản;cập nhật app;bản mới;cập nhật phiên bản",
     "set_errors||||Các trục trặc gần đây trên máy này để kỹ thuật chẩn đoán.|Không cần nhập.|Danh sách lỗi gần đây.||nhật ký lỗi;lỗi gần đây;xem lỗi",
-    "set_memory||||Điều app ghi nhớ về anh/chị: quy tắc, sở thích, thói quen – trợ lý và nhân viên AI dùng khi trả lời.|Gõ \"ghi nhớ: …\" ở ô Hỏi app hoặc thêm tay.|Trợ lý trả lời đúng ý anh/chị hơn.|Không ghi số điện thoại, giấy tờ của khách.|điều app biết về anh/chị;bộ nhớ;trí nhớ;app nhớ gì",
+    "set_memory||||Điều app ghi nhớ về anh/chị: quy tắc, sở thích, thói quen – trợ lý AI dùng khi trả lời.|Gõ \"ghi nhớ: …\" ở ô Hỏi app hoặc thêm tay.|Trợ lý trả lời đúng ý anh/chị hơn.|Không ghi số điện thoại, giấy tờ của khách.|điều app biết về anh/chị;bộ nhớ;trí nhớ;app nhớ gì",
     "set_persona||||Chỉnh giọng của trợ lý: trang trọng/thân mật, ngắn/dài.|Kéo thanh trượt giọng nói.|Trợ lý nói đúng giọng anh/chị muốn.||tính cách trợ lý;giọng trợ lý;tính cách;xưng hô",
     "set_onboarding||||Trợ lý cài đặt / hướng dẫn lần đầu: máy chủ, AI Gemini, Telegram, thông tin cá nhân.|Làm theo từng bước.|App sẵn sàng dùng thật.||cài lần đầu;hướng dẫn cài;cài đặt lần đầu;bắt đầu dùng",
     "set_maintenance||||Sao lưu mã hoá (Drive hoặc tệp về máy), khôi phục, tự dọn bộ nhớ trình duyệt, mở khoá vân tay.|Mật khẩu sao lưu; tệp sao lưu khi khôi phục.|Bản sao lưu mã hoá; khôi phục lại dữ liệu khi cần.||sao lưu;khôi phục;backup;bảo trì;sao lưu dữ liệu;dọn bộ nhớ",
@@ -254,19 +253,14 @@
     "act_disc|nut|Tính cách khách (D-I-S-C)|customers/customers|Ghi tính cách khách theo D-I-S-C trong hồ sơ; app gợi ý cách tư vấn hợp tính cách.|Mở hồ sơ khách, chọn D / I / S / C.|Nhãn tính cách + gợi ý tư vấn trong hồ sơ khách.|Chỉ ghi khi khách đã đồng ý lưu dữ liệu.|tính cách khách;disc;d i s c;tính cách disc;đọc tính cách khách|Khách hàng → hồ sơ khách → Tính cách",
     "act_heat|nut|Mức quan tâm của khách|customers/customers|Chấm màu khách Nóng / Bình thường / Lạnh; khách Nóng lên đầu Bảng tin.|Mở hồ sơ khách, chọn mức.|Chấm màu trong danh sách; khách Nóng có nhãn \"nóng\".||mức quan tâm;khách nóng;khách lạnh;chấm màu khách|Khách hàng → hồ sơ khách → Mức quan tâm",
     "act_new_project|nut|Thêm dự án|sales/catalog|Thêm dự án vào Thông tin dự án: AI tìm dự án mới (báo phí, chờ đồng ý), từ tệp hoặc nhập tay.|Tên dự án hoặc tệp thông tin.|Dự án mới trong Thông tin dự án (dự án AI có nhãn \"nguồn AI – cần kiểm lại\").||thêm dự án;dự án mới;tạo dự án|Báo giá & Dự án → Thông tin dự án → ➕ Thêm dự án",
-    "act_assign|nut|Giao việc cho nhân viên AI|home/staff|Nhắn việc cho một nhân viên AI hoặc cả phòng (nút \"Giao việc\").|Việc cần làm bằng lời thường; chọn nhân viên hoặc phòng.|Kết quả vào Việc cần duyệt (Bảng tin) – không tự gửi khách, không tự đăng.|Chạy bằng AI online (Gemini hoặc Claude API).|giao việc;giao việc cho nhân viên;nhờ nhân viên ai;chat nhân viên;nhắn nhân viên|Bảng tin → Nhân viên AI → 💬 Giao việc",
-    "act_rooms|nut|Phòng ban|home/staff?tab=rooms|Gom nhân viên AI thành phòng; trưởng phòng ảo chia việc thành kế hoạch rồi chạy từng bước.|Tên phòng, chọn nhân viên.|Phòng mới; việc giao cho phòng ra kế hoạch + kết quả vào Việc cần duyệt (Bảng tin).||phòng ban;tạo phòng;trưởng phòng ảo;phòng ai|Bảng tin → Nhân viên AI → Phòng ban",
-    "act_staff_memory|nut|Trí nhớ nhân viên|home/staff?tab=memory|Xem, sửa điều mỗi nhân viên AI đã học từ chỗ anh/chị sửa hoặc chê.|Không cần nhập; sửa/xoá dòng chưa đúng.|Nhân viên làm đúng ý anh/chị hơn ở lần sau.||trí nhớ nhân viên;bộ nhớ nhân viên;nhân viên nhớ gì;nhân viên học|Bảng tin → Nhân viên AI → Trí nhớ",
-    "act_skills|nut|Kỹ năng nhân viên|home/staff?tab=skills|Dạy thêm kỹ năng cho nhân viên AI.|Mô tả kỹ năng, ví dụ mẫu.|Nhân viên dùng kỹ năng mới khi làm việc.||kỹ năng ai;kỹ năng nhân viên;dạy nhân viên;thêm kỹ năng|Bảng tin → Nhân viên AI → Kỹ năng",
     "act_assistant|nut|Trợ lý AI (Hỏi app)|settings/ai|Ô \"Hỏi app\" / nút ✨: hỏi cách dùng app, soạn tin, giải thích thuật ngữ, ghi nhớ điều anh/chị dặn, mở đúng chức năng.|Gõ câu hỏi, dán link hoặc ảnh (⌘K / Ctrl+K mở nhanh).|Thẻ chức năng có nút mở; câu trả lời có nút Đồng ý – mở.|AI tự động cần Gemini hoặc Claude API (AI online); Claude qua chat khi anh/chị bấm \"Nhờ Claude\".|trợ lý ai;hỏi app;trợ lý;nút hỏi app|Thanh trên → Hỏi app (hoặc nút ✨)",
     "act_telegram|nut|Kết nối Telegram|settings/connection|Nối bot Telegram để app báo khách mới, nhắc việc, lỗi quan trọng.|Mã bot từ @BotFather, rồi bấm tìm chat id.|Tin báo Telegram về điện thoại.|Chủ app nhập khoá.|telegram;kết nối telegram;bot telegram;báo telegram;nối telegram|Cài đặt → Kết nối → Telegram",
-    "act_gemini|nut|Nối Gemini miễn phí|settings/connection|Dán khoá Gemini (miễn phí) để trợ lý và nhân viên AI chạy tự động.|Khoá Gemini lấy ở Google AI Studio.|Trợ lý AI, nhân viên AI chạy tự động (AI online – Gemini có gói miễn phí trong hạn mức của Google).|Chủ app nhập khoá.|nối gemini;khoá gemini;gemini;gemini miễn phí;nối ai;kết nối ai|Cài đặt → Kết nối → Khoá Gemini"
+    "act_gemini|nut|Nối Gemini miễn phí|settings/connection|Dán khoá Gemini (miễn phí) để trợ lý AI chạy tự động.|Khoá Gemini lấy ở Google AI Studio.|Trợ lý AI chạy tự động (AI online – Gemini có gói miễn phí trong hạn mức của Google).|Chủ app nhập khoá.|nối gemini;khoá gemini;gemini;gemini miễn phí;nối ai;kết nối ai|Cài đặt → Kết nối → Khoá Gemini"
   ],
   "ask.kb.steps": [
     "act_ctv|Mở màn Khách hàng>scr_customers|Bấm tên khách để mở hồ sơ>customers|Bấm \"🤝 Nâng thành CTV\" trong hồ sơ>act_ctv|Xem CTV mới ở Sổ đối tác>g4_doitac",
     "act_import|Mở màn Khách hàng>scr_customers|Bấm \"⋯ Thêm\" › \"Nhập khách từ Excel/CSV\" › \"Tải tệp mẫu (Excel)\" rồi điền khách vào tệp>act_import|Bấm \"⋯ Thêm\" › \"Nhập khách từ Excel/CSV\", chọn tệp, xem trước>act_import|Bấm \"Nhập N khách\" rồi kiểm lại danh sách>customers",
     "packs|Mở Cài đặt>scr_settings|Mở mục Gói chức năng>packs|Chọn gói, bấm Cài rồi bật công tắc>packs",
-    "act_assign|Mở Nhân viên AI ở Bảng tin>staff|Bấm \"Giao việc\", chọn nhân viên hoặc phòng>act_assign|Gõ việc cần làm rồi Gửi>act_assign|Xem kết quả ở Việc cần duyệt (Bảng tin) rồi duyệt hoặc sửa>inbox",
     "g4_doitac|Mở Sổ đối tác ở màn Khách hàng>g4_doitac|Bấm \"+ Thêm đối tác\", chọn vai trò (vd CTV)>g4_doitac|Hoặc nâng một khách sẵn có thành CTV>act_ctv",
     "set_maintenance|Mở Cài đặt>scr_settings|Mở mục Bảo trì & Sao lưu>set_maintenance|Đặt mật khẩu sao lưu rồi bấm Sao lưu (Drive hoặc tệp về máy)>set_maintenance",
     "act_gemini|Mở Cài đặt → Kết nối>set_connection|Dán khoá Gemini rồi bấm Lưu>act_gemini|Bấm kiểm tra kết nối Gemini>set_connection"

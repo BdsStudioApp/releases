@@ -12,7 +12,7 @@ const _o2 = 20000;
 const _o1 = 15;
 const MAX_LAT = 85.05112878;
 const _ow = (v) => typeof v === 'number' && Number.isFinite(v);
-const _o26 = (lat, lon) => _ow(lat) && _ow(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
+const _o27 = (lat, lon) => _ow(lat) && _ow(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
 const _o1n = (x) => +(+x).toFixed(6);
 export function mercator(lat, lon) {
 const _o13 = Math.max(-MAX_LAT, Math.min(MAX_LAT, lat)) * Math.PI / 180;
@@ -28,7 +28,7 @@ return Array.isArray(_o7) && _o7.length === 4 && _o7.every(_ow) && _o7[0] < _o7[
 }
 export function bboxOf(_oy) {
 let _o1u = Infinity, w = Infinity, n = -Infinity, e = -Infinity;
-const _o5 = (la, lo) => { if (!_o26(la, lo)) return; _o1u = Math.min(_o1u, la); n = Math.max(n, la); w = Math.min(w, lo); e = Math.max(e, lo); };
+const _o5 = (la, lo) => { if (!_o27(la, lo)) return; _o1u = Math.min(_o1u, la); n = Math.max(n, la); w = Math.min(w, lo); e = Math.max(e, lo); };
 for (const _ox of _oy || []) {
 if (!_ox) continue;
 if (Array.isArray(_ox)) { _o5(_ox[0], _ox[1]); continue; }
@@ -55,7 +55,7 @@ return { bbox: [_oi - hy, _oh - hx, _oi + hy, _oh + hx], shrunk: true };
 export function simplifyLine(pts, tol) {
 if (!Array.isArray(pts) || pts.length < 3 || !(tol > 0)) return (pts || []).slice();
 const _o11 = new Uint8Array(pts.length); _o11[0] = _o11[pts.length - 1] = 1;
-const _o1y = tol * tol, stack = [[0, pts.length - 1]];
+const _o1z = tol * tol, stack = [[0, pts.length - 1]];
 while (stack.length) {
 const [a, _o7] = stack.pop();
 const [ay, ax] = pts[a], [by, bx] = pts[_o7], _om = bx - ax, _on = by - ay, L = _om * _om + _on * _on;
@@ -67,29 +67,29 @@ if (L === 0) _oj = (px - ax) ** 2 + (py - ay) ** 2;
 else { const t = Math.max(0, Math.min(1, ((px - ax) * _om + (py - ay) * _on) / L)); _oj = (px - ax - t * _om) ** 2 + (py - ay - t * _on) ** 2; }
 if (_oj > _o9) { _o9 = _oj; bi = i; }
 }
-if (_o9 > _o1y) { _o11[bi] = 1; stack.push([a, bi], [bi, _o7]); }
+if (_o9 > _o1z) { _o11[bi] = 1; stack.push([a, bi], [bi, _o7]); }
 }
 return pts.filter((_, i) => _o11[i]);
 }
 export function mergeLines(lines) {
 const _o12 = (_o1h) => _o1h[0].toFixed(7) + ',' + _o1h[1].toFixed(7);
 const _oy = (lines || []).filter((_o13) => Array.isArray(_o13) && _o13.length >= 2);
-const _o25 = new Array(_oy.length).fill(false), ends = new Map();
+const _o26 = new Array(_oy.length).fill(false), ends = new Map();
 const add = (_o10, i) => { if (!ends.has(_o10)) ends.set(_o10, []); ends.get(_o10).push(i); };
 _oy.forEach((_o13, i) => { add(_o12(_o13[0]), i); add(_o12(_o13[_o13.length - 1]), i); });
-const _o1z = (_o10) => { for (const _oz of ends.get(_o10) || []) if (!_o25[_oz]) return _oz; return -1; };
+const _o20 = (_o10) => { for (const _oz of ends.get(_o10) || []) if (!_o26[_oz]) return _oz; return -1; };
 const _o1d = [];
 for (let i = 0; i < _oy.length; i++) {
-if (_o25[i]) continue;
-_o25[i] = true;
+if (_o26[i]) continue;
+_o26[i] = true;
 let _og = _oy[i].slice();
-for (let _oz; (_oz = _o1z(_o12(_og[_og.length - 1]))) >= 0;) {
-_o25[_oz] = true; let _o13 = _oy[_oz];
+for (let _oz; (_oz = _o20(_o12(_og[_og.length - 1]))) >= 0;) {
+_o26[_oz] = true; let _o13 = _oy[_oz];
 if (_o12(_o13[0]) !== _o12(_og[_og.length - 1])) _o13 = _o13.slice().reverse();
 _og = _og.concat(_o13.slice(1));
 }
-for (let _oz; (_oz = _o1z(_o12(_og[0]))) >= 0;) {
-_o25[_oz] = true; let _o13 = _oy[_oz];
+for (let _oz; (_oz = _o20(_o12(_og[0]))) >= 0;) {
+_o26[_oz] = true; let _o13 = _oy[_oz];
 if (_o12(_o13[_o13.length - 1]) !== _o12(_og[0])) _o13 = _o13.slice().reverse();
 _og = _o13.slice(0, -1).concat(_og);
 }
@@ -98,7 +98,7 @@ _o1d.push(_og);
 return _o1d;
 }
 export function checkVietnam(lat, lon) {
-if (!_o26(lat, lon)) return 'Toạ độ không hợp lệ.';
+if (!_o27(lat, lon)) return 'Toạ độ không hợp lệ.';
 if (lat >= 6 && lat <= 24 && lon >= 101.5 && lon <= 118) return null;
 return `Toạ độ (${_o1n(lat)}, ${_o1n(lon)}) nằm xa Việt Nam – anh/chị kiểm lại tên địa điểm.`;
 }
@@ -121,7 +121,7 @@ return { toPx, fromPx, scale, w, h };
 const _ou = (a, _o7) => a.x < _o7.x + _o7.w && _o7.x < a.x + a.w && a.y < _o7.y + _o7.h && _o7.y < a.y + a.h;
 export function pickLabels(_oc, { w, h, gap: gap0 = 12, obstacles = [] } = {}) {
 const _o1c = (_oc || []).map((c, i) => ({ c, i })).sort((_o1h, q) => (q.c.priority || 0) - (_o1h.c.priority || 0) || _o1h.i - q.i);
-const _o20 = obstacles.slice(), _o1d = [];
+const _o21 = obstacles.slice(), _o1d = [];
 for (const { c: c0 } of _o1c) {
 const c = c0, gap = _ow(c0.gap) ? c0.gap : gap0;
 const _o1k = [
@@ -131,8 +131,8 @@ const _o1k = [
 for (const [x, y] of _o1k) {
 const _o1m = { x, y, w: c.w, h: c.h };
 if (x < 0 || y < 0 || x + c.w > w || y + c.h > h) continue;
-if (_o20.some((t) => _ou(t, _o1m))) continue;
-_o20.push(_o1m); _o1d.push({ ...c, rect: _o1m }); break;
+if (_o21.some((t) => _ou(t, _o1m))) continue;
+_o21.push(_o1m); _o1d.push({ ...c, rect: _o1m }); break;
 }
 }
 return _o1d;
@@ -143,8 +143,8 @@ let _od = Promise.resolve(), last = -Infinity;
 return {
 run(fn) {
 const _o1h = _od.then(async () => {
-const _o27 = last + intervalMs - now();
-if (_o27 > 0) await sleep(_o27);
+const _o28 = last + intervalMs - now();
+if (_o28 > 0) await sleep(_o28);
 last = now();
 return fn();
 });
@@ -154,30 +154,30 @@ return _o1h;
 };
 }
 class NetError extends Error { constructor(code, msg, status) { super(msg || code); this.code = code; this.status = status; } }
-async function _o21(fetchFn, url, init, timeoutMs, signal) {
+async function _o22(fetchFn, url, init, timeoutMs, signal) {
 if (signal && signal.aborted) throw new NetError('CANCEL');
 const _oe = new AbortController();
-let _o22 = false;
+let _o23 = false;
 const onAbort = () => _oe.abort();
 if (signal) signal.addEventListener('abort', onAbort, { once: true });
-const _o23 = setTimeout(() => { _o22 = true; _oe.abort(); }, timeoutMs);
+const _o24 = setTimeout(() => { _o23 = true; _oe.abort(); }, timeoutMs);
 try {
 const _o1p = await fetchFn(url, { ...init, signal: _oe.signal });
 if (!_o1p || !_o1p.ok) throw new NetError('HTTP', 'HTTP ' + (_o1p && _o1p.status), _o1p && _o1p.status);
 try { return await _o1p.json(); } catch { throw new NetError('BAD'); }
 } catch (e) {
 if (e instanceof NetError) throw e;
-if (_o22) throw new NetError('TIMEOUT');
+if (_o23) throw new NetError('TIMEOUT');
 if ((signal && signal.aborted) || (e && e.name === 'AbortError')) throw new NetError('CANCEL');
 throw new NetError('NETWORK', e && e.message);
 } finally {
-clearTimeout(_o23);
+clearTimeout(_o24);
 if (signal) signal.removeEventListener('abort', onAbort);
 }
 }
 const _ok = (...a) => fetch(...a);
 export function parseNominatim(arr, name) {
-const _ox = (Array.isArray(arr) ? arr : []).find((x) => x && _o26(parseFloat(x.lat), parseFloat(x.lon)));
+const _ox = (Array.isArray(arr) ? arr : []).find((x) => x && _o27(parseFloat(x.lat), parseFloat(x.lon)));
 if (!_ox) return null;
 const lat = parseFloat(_ox.lat), lon = parseFloat(_ox.lon);
 const _o8 = (_ox.boundingbox || []).map(parseFloat);
@@ -209,15 +209,15 @@ let hitRes = cache.has(_o10) ? cache.get(_o10) : undefined;
 if (hitRes === undefined) {
 const url = base + '?' + new URLSearchParams({ q: String(name).trim(), format: 'jsonv2', limit: '1', countrycodes: 'vn', 'accept-language': 'vi', addressdetails: '0' });
 try {
-const json = await queue.run(() => _o21(fetchFn, url, { method: 'GET', credentials: 'omit', headers: { Accept: 'application/json' } }, timeoutMs, signal));
+const json = await queue.run(() => _o22(fetchFn, url, { method: 'GET', credentials: 'omit', headers: { Accept: 'application/json' } }, timeoutMs, signal));
 hitRes = parseNominatim(json, '');
 cache.set(_o10, hitRes);
 } catch (e) { error = _o16(e); _o1d.notFound.push(name); continue; }
 }
 if (!hitRes) { _o1d.notFound.push(name); continue; }
 const _o1j = { ...hitRes, name, bbox: hitRes.bbox.slice() };
-const _o28 = checkVietnam(_o1j.lat, _o1j.lon);
-if (_o28) warnings.push(`"${name}": ${_o28}`);
+const _o29 = checkVietnam(_o1j.lat, _o1j.lon);
+if (_o29) warnings.push(`"${name}": ${_o29}`);
 _o1d.places.push(_o1j);
 }
 if (warnings.length) _o1d.warnings = warnings;
@@ -250,7 +250,7 @@ if (t.natural === 'water' || /^(river|canal)$/.test(t.waterway || '')) return { 
 if (/^(park|garden)$/.test(t.leisure || '')) return { kind: 'park' };
 return null;
 }
-const _or = (g) => (Array.isArray(g) ? g : []).filter((_o1h) => _o1h && _o26(_o1h.lat, _o1h.lon)).map((_o1h) => [_o1h.lat, _o1h.lon]);
+const _or = (g) => (Array.isArray(g) ? g : []).filter((_o1h) => _o1h && _o27(_o1h.lat, _o1h.lon)).map((_o1h) => [_o1h.lat, _o1h.lon]);
 export function parseOverpass(json, { tolerance = 0 } = {}) {
 const _os = new Map(), loose = [];
 for (const _oo of (json && Array.isArray(json.elements) ? json.elements : [])) {
@@ -295,15 +295,15 @@ export async function fetchFeatures(bbox, { fetchFn, signal, kinds = ALL_KINDS, 
 const base = { features: [], source: 'overpass' };
 if (!validBBox(bbox)) return { ...base, error: 'Vùng bản đồ không hợp lệ. ' + MAP_FAIL };
 if (bboxArea(bbox) > HARD_MAX_BBOX_AREA) return { ...base, error: 'Vùng bản đồ quá rộng (cỡ cả tỉnh trở lên) – anh/chị chọn khu nhỏ hơn. ' + MAP_FAIL };
-const { bbox: _o25, shrunk } = limitBBox(bbox);
-const _o1x = cache || (fetchFn ? null : _o1e);
-const _o1l = buildOverpassQuery(_o25, kinds);
+const { bbox: _o26, shrunk } = limitBBox(bbox);
+const _o1y = cache || (fetchFn ? null : _o1e);
+const _o1l = buildOverpassQuery(_o26, kinds);
 const note = shrunk ? 'Vùng bản đồ rộng quá nên app đã thu nhỏ quanh tâm khu cần xem.' : undefined;
-const _ol = (features) => ({ features, source: 'overpass', bbox: _o25, shrunk, ...(note ? { note } : {}) });
-if (_o1x && _o1x.has(_o1l)) return _ol(_o1x.get(_o1l));
+const _ol = (features) => ({ features, source: 'overpass', bbox: _o26, shrunk, ...(note ? { note } : {}) });
+if (_o1y && _o1y.has(_o1l)) return _ol(_o1y.get(_o1l));
 let json;
 try {
-json = await queue.run(() => _o21(fetchFn || _ok, OVERPASS_URL, {
+json = await queue.run(() => _o22(fetchFn || _ok, OVERPASS_URL, {
 method: 'POST', credentials: 'omit',
 headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
 body: 'data=' + encodeURIComponent(_o1l)
@@ -312,9 +312,9 @@ body: 'data=' + encodeURIComponent(_o1l)
 if (json && json.remark && /runtime error|timed out|out of memory/i.test(json.remark) && !(json.elements || []).length) {
 return { ...base, error: _o1f({ code: 'TIMEOUT' }) };
 }
-const _o1w = Math.max(_o25[2] - _o25[0], _o25[3] - _o25[1]);
-const { features } = parseOverpass(json, { tolerance: _o1w / 2500 });
-if (_o1x) _o1x.set(_o1l, features);
+const _o1x = Math.max(_o26[2] - _o26[0], _o26[3] - _o26[1]);
+const { features } = parseOverpass(json, { tolerance: _o1x / 2500 });
+if (_o1y) _o1y.set(_o1l, features);
 return _ol(features);
 }
 const FONT = 'system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
@@ -332,18 +332,18 @@ if (close) _of.closePath();
 const _ov = (g) => g.length > 3 && g[0][0] === g[g.length - 1][0] && g[0][1] === g[g.length - 1][1];
 function _o17(v, g) {
 const _o1h = g.map(([la, lo]) => v.toPx(la, lo));
-let _o24 = 0; const seg = [];
-for (let i = 1; i < _o1h.length; i++) { const _oj = Math.hypot(_o1h[i][0] - _o1h[i - 1][0], _o1h[i][1] - _o1h[i - 1][1]); seg.push(_oj); _o24 += _oj; }
-let _ot = _o24 / 2;
-for (let i = 1; i < _o1h.length; i++) { if (_ot <= seg[i - 1]) { const t = seg[i - 1] ? _ot / seg[i - 1] : 0; return { x: _o1h[i - 1][0] + t * (_o1h[i][0] - _o1h[i - 1][0]), y: _o1h[i - 1][1] + t * (_o1h[i][1] - _o1h[i - 1][1]), len: _o24 }; } _ot -= seg[i - 1]; }
-return { x: _o1h[0][0], y: _o1h[0][1], len: _o24 };
+let _o25 = 0; const _o1w = [];
+for (let i = 1; i < _o1h.length; i++) { const _oj = Math.hypot(_o1h[i][0] - _o1h[i - 1][0], _o1h[i][1] - _o1h[i - 1][1]); _o1w.push(_oj); _o25 += _oj; }
+let _ot = _o25 / 2;
+for (let i = 1; i < _o1h.length; i++) { if (_ot <= _o1w[i - 1]) { const t = _o1w[i - 1] ? _ot / _o1w[i - 1] : 0; return { x: _o1h[i - 1][0] + t * (_o1h[i][0] - _o1h[i - 1][0]), y: _o1h[i - 1][1] + t * (_o1h[i][1] - _o1h[i - 1][1]), len: _o25 }; } _ot -= _o1w[i - 1]; }
+return { x: _o1h[0][0], y: _o1h[0][1], len: _o25 };
 }
 function _o1q(route, places) {
 const _oa = new Map(places.map((_o1h) => [normName(_o1h.name), _o1h]));
 const pts = (Array.isArray(route) ? route : []).map((_o1m) => {
 if (typeof _o1m === 'string') { const _o1h = _oa.get(normName(_o1m)); return _o1h ? [_o1h.lat, _o1h.lon] : null; }
-if (Array.isArray(_o1m)) return _o26(_o1m[0], _o1m[1]) ? [_o1m[0], _o1m[1]] : null;
-if (_o1m && _o26(_o1m.lat, _o1m.lon)) return [_o1m.lat, _o1m.lon];
+if (Array.isArray(_o1m)) return _o27(_o1m[0], _o1m[1]) ? [_o1m[0], _o1m[1]] : null;
+if (_o1m && _o27(_o1m.lat, _o1m.lon)) return [_o1m.lat, _o1m.lon];
 return null;
 }).filter(Boolean);
 return pts.length >= 2 ? pts : places.map((_o1h) => [_o1h.lat, _o1h.lon]);
@@ -354,12 +354,12 @@ const _op = (error) => ({ ok: false, attribution, error });
 const _of = canvas && typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
 if (!_of) return _op('Không có khung vẽ bản đồ trên máy này. ' + MAP_FAIL);
 const { w, h } = frameSize(size);
-const pts = (places || []).filter((_o1h) => _o1h && _o26(_o1h.lat, _o1h.lon));
+const pts = (places || []).filter((_o1h) => _o1h && _o27(_o1h.lat, _o1h.lon));
 let box = validBBox(bbox) ? bbox.slice() : null;
 if (!box && pts.length) box = padBBox(bboxOf(pts.map((_o1h) => ({ lat: _o1h.lat, lon: _o1h.lon }))), 0.25, 0.012);
 if (!box) return _op('Chưa có địa điểm hay toạ độ nào để vẽ bản đồ. Anh/chị nhập tên khu/toạ độ, hoặc tải ảnh bản đồ lên.');
 const _o1b = [];
-for (const _o1h of pts) { const _o29 = checkVietnam(_o1h.lat, _o1h.lon); if (_o29) _o1b.push(`"${_o1h.name}": ${_o29}`); }
+for (const _o1h of pts) { const _o2a = checkVietnam(_o1h.lat, _o1h.lon); if (_o2a) _o1b.push(`"${_o1h.name}": ${_o2a}`); }
 let _oq = Array.isArray(features) ? features : null;
 if (!_oq) {
 const _o1m = await fetchFeatures(box, { fetchFn, signal, kinds });

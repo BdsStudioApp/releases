@@ -1,22 +1,22 @@
-import { ensureCss, ls } from '../xkit.71d637c634.js';
-import { createApi, saveScriptUrl, scriptUrl } from '../api.e356e031da.js';
+import { ensureCss, ls } from '../xkit.ee3cbca905.js';
+import { createApi, saveScriptUrl, scriptUrl } from '../api.cdf9da6e45.js';
 import { EXEC_URL_RE, isExecUrl } from '../exec_url.4b6ba956ed.js';
-import { API_SETTINGS_URL, verifiedReleaseFiles, publicBase } from '../updates.a1be44bf9a.js';
-import { publicUrl, releaseOrigin } from '../instance.1eceeeedc8.js';
+import { API_SETTINGS_URL, verifiedReleaseFiles, publicBase } from '../updates.30e735908a.js';
+import { publicUrl, releaseOrigin } from '../instance.0e1ac31beb.js';
 import * as M from './machine.js';
 import { makeChecks, browserEnv, browserProblems, normHost } from './checks.js';
 import { diagnosticData, diagnosticText, handoverData } from './report.js';
 import * as Samples from './samples.js';
 import { mountWizard } from './view.js';
 import { wizardEnabled } from './flag.js';
-import * as onb from '../onboarding.38818cd6f0.js';
+import * as onb from '../onboarding.c639d447e8.js';
 import { FLOW_LABEL, isSaleEdition } from './steps.js';
 import { NOT_REAL_TEXT } from './view.js';
 import { confirmLeaveDemo } from './demodata.js';
-import { isPortal, clearPortalData, takeHandoff, clearUrl } from '../portal.e2b6a918c3.js';
+import { isPortal, clearPortalData, takeHandoff, clearUrl } from '../portal.5e3743b5ee.js';
 import { createProvisionClient, handoffUrl, pickInstallToken, PAGES_PREFIX, defaultAddressInfo, requestTicket, requestWish } from './provision.js';
-import { parseToken } from '../license_logic.3b3437c32e.js';
-import { finishCard } from '../a2hs.1403f674ce.js';
+import { parseToken } from '../license_logic.42a771b7d7.js';
+import { finishCard } from '../a2hs.bb30b428ca.js';
 import { doinguCheck } from './doingu.js';
 import { setupToken } from '../setup_gate.d66104e8e0.js';
 import { engineDownload } from '../engine_dl.18c8a720c5.js';
@@ -333,7 +333,7 @@ let modal = null; let _o18 = null;
 const _o12 = (mode, onSet) => {
 const ctl = _od({ mode, ui, api: S.api, config, auth: S.auth, appHooks, store: S.store, settings, nav, getUser: () => S.user, onSet });
 ctl.goSettings = (section) => { _oc(); nav('settings/' + section); _o1m(); };
-ctl.renderTfa = async (box) => { try { const _o10 = await import('../tfa.741f96ece0.js'); await _o10.renderTfaPanel(box, { ui, auth: S.auth, nav }); } catch (e) { box.append(ui.h('p', { class: 'muted small' }, 'Không mở được khung 2 lớp: ' + (e.message || e))); } };
+ctl.renderTfa = async (box) => { try { const _o10 = await import('../tfa.ba1cf8740e.js'); await _o10.renderTfaPanel(box, { ui, auth: S.auth, nav }); } catch (e) { box.append(ui.h('p', { class: 'muted small' }, 'Không mở được khung 2 lớp: ' + (e.message || e))); } };
 ctl.beforeNext = async (id) => {
 if (id === 'company') { await _o4(ctl.state); await _o5(ctl.state); }
 if (id === 'diachi' && ctl.portal) { const _oe = ((ctl.state || {}).data || {}).diachi || {}; if (_oe.url) { await ctl.finishPortal({ url: _oe.url, domain: _oe.domain && _oe.url === 'https://' + _oe.domain ? _oe.domain : '' }); return false; } }

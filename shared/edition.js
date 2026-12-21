@@ -19,37 +19,37 @@ OWNER_NAME: '',
 OWNER_CCHN: ''
 };
 var OWNER_KEYS = Object.keys(NEUTRAL_INSTANCE);
-function _ob(obj, keys) {
-var _o8 = {}; for (var _o6 = 0; _o6 < keys.length; _o6++) { var _o7 = keys[_o6]; if (obj && obj[_o7] !== undefined) _o8[_o7] = obj[_o7]; } return _o8;
+function _oa(obj, keys) {
+var _o7 = {}; for (var _o5 = 0; _o5 < keys.length; _o5++) { var _o6 = keys[_o5]; if (obj && obj[_o6] !== undefined) _o7[_o6] = obj[_o6]; } return _o7;
 }
 function resolveEdition(config) {
 config = config || {};
 var flags = EDITIONS[config.edition] || EDITIONS.owner;
-var instance = {}; for (var _o7 in NEUTRAL_INSTANCE) instance[_o7] = NEUTRAL_INSTANCE[_o7];
-var _o4 = _ob(config.INSTANCE || {}, OWNER_KEYS);
-for (var _o3 in _o4) instance[_o3] = _o4[_o3];
+var instance = {}; for (var _o6 in NEUTRAL_INSTANCE) instance[_o6] = NEUTRAL_INSTANCE[_o6];
+var _o3 = _oa(config.INSTANCE || {}, OWNER_KEYS);
+for (var _o2 in _o3) instance[_o2] = _o3[_o2];
 if (flags.ownerData && (!instance.RELEASE_ORIGIN || instance.RELEASE_ORIGIN === RELEASES_ORIGIN)) {
 instance.RELEASE_ORIGIN = instance.PUBLIC_URL || instance.APP_URL || RELEASES_ORIGIN;
 }
 if (!instance.RELEASE_ORIGIN) instance.RELEASE_ORIGIN = RELEASES_ORIGIN;
-var _o9 = { edition: flags.id, flags: {}, instance: instance };
-for (var _o1 in flags) _o9.flags[_o1] = flags[_o1];
-return _o9;
+var _o8 = { edition: flags.id, flags: {}, instance: instance };
+for (var _o0 in flags) _o8.flags[_o0] = flags[_o0];
+return _o8;
 }
 function scrubMap(ownerInstance) {
 ownerInstance = ownerInstance || {};
-var _oa = [];
-var _o5 = function (u) { return String(u || '').replace(/^https?:\/\//, '').replace(/\/+$/, ''); };
-var _o0 = function (from, to) { var _o2 = String(from == null ? '' : from).trim(); if (_o2 && _o2 !== to) _oa.push([_o2, to]); };
-['APP_URL', 'PUBLIC_URL', 'LANDING_URL'].forEach(function (_o7) {
-if (ownerInstance[_o7]) { _o0(String(ownerInstance[_o7]).replace(/\/+$/, ''), ''); _o0(_o5(ownerInstance[_o7]), ''); }
+var _o9 = [];
+var _o4 = function (u) { return String(u || '').replace(/^https?:\/\//, '').replace(/\/+$/, ''); };
+var add = function (from, to) { var _o1 = String(from == null ? '' : from).trim(); if (_o1 && _o1 !== to) _o9.push([_o1, to]); };
+['APP_URL', 'PUBLIC_URL', 'LANDING_URL'].forEach(function (_o6) {
+if (ownerInstance[_o6]) { add(String(ownerInstance[_o6]).replace(/\/+$/, ''), ''); add(_o4(ownerInstance[_o6]), ''); }
 });
-_o0(ownerInstance.LANDING_SHEET_ID, '');
-_o0(ownerInstance.CHANNEL, '');
-_o0(ownerInstance.OWNER_NAME, '');
-_o0(ownerInstance.OWNER_CCHN, '');
-_oa.sort(function (a, b) { return b[0].length - a[0].length; });
-return _oa;
+add(ownerInstance.LANDING_SHEET_ID, '');
+add(ownerInstance.CHANNEL, '');
+add(ownerInstance.OWNER_NAME, '');
+add(ownerInstance.OWNER_CCHN, '');
+_o9.sort(function (a, b) { return b[0].length - a[0].length; });
+return _o9;
 }
 return {
 version: '1.0.0',

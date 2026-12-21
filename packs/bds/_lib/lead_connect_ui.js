@@ -1,6 +1,6 @@
 import { h } from './kit.js';
 import * as LC from './lead_connect.js';
-import { paidBadge } from '../../../core/ai_cost.e55e3f489e.js';
+import { paidBadge } from '../../../core/ai_cost.1a862e75d5.js';
 const _o0 = `
 .lc{display:flex;flex-direction:column;gap:12px;min-width:0}
 .lc h3{margin:0;font-size:1.05rem}.lc h4{margin:0;font-size:.98rem}

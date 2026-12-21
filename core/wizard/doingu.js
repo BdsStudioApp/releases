@@ -1,7 +1,7 @@
 import * as M from './machine.js';
 import {
 adminNote, permTable, stepper, peopleEditor, validatePeople, toPeople, resizeGroup, inviteBase, invitesList, seatsText, maxPeople, quotaWarn, usersPath
-} from '../invites.0f40ad74f0.js';
+} from '../invites.18bc0282da.js';
 const cur = (st) => ({ sale: 0, manager: 0, rows: [], created: [], ...((st && st.data && st.data.doingu) || {}) });
 export function doinguCheck(state) {
 const _o3 = cur(state);

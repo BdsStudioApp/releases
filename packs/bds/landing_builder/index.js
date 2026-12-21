@@ -8,7 +8,7 @@ import { projectGaps } from '../catalog/research_new_logic.js';
 import { zipStore } from '../../../core/upgrade.4730f76a5c.js';
 import { connectSection } from '../_lib/lead_connect_ui.js';
 import * as AP from '../_lib/landing_app.js';
-import { roleLabel } from '../../../core/users.897a836e5b.js';
+import { roleLabel } from '../../../core/users.36bdb93fcd.js';
 import { ADD_PHONE, askMyPhone } from '../_lib/my_phone.js';
 import config from '../../../config.js';
 import { qrElement } from '../../../core/qr.aa623cdb09.js';
@@ -129,7 +129,7 @@ let _om = false;
 function ensureCss() {
 if (_om || typeof document === 'undefined') return;
 _om = true;
-try { const _o34 = new CSSStyleSheet(); _o34.replaceSync(_o0); document.adoptedStyleSheets = [...document.adoptedStyleSheets, _o34]; } catch { }
+try { const _o35 = new CSSStyleSheet(); _o35.replaceSync(_o0); document.adoptedStyleSheets = [...document.adoptedStyleSheets, _o35]; } catch { }
 }
 const mem = new Map();
 let _oo = null;
@@ -153,10 +153,10 @@ return new Promise((_o2u) => { try { const _o2o = _on.transaction('img').objectS
 async function _o1j(id, _o2t) {
 mem.set(id, _o2t);
 const _on = await _o1e(); if (!_on) return;
-await new Promise((_o2u) => { try { const _o3e = _on.transaction('img', 'readwrite'); _o3e.objectStore('img').put(_o2t, id); _o3e.oncomplete = _o2u; _o3e.onerror = _o2u; } catch { _o2u(); } });
+await new Promise((_o2u) => { try { const _o3f = _on.transaction('img', 'readwrite'); _o3f.objectStore('img').put(_o2t, id); _o3f.oncomplete = _o2u; _o3f.onerror = _o2u; } catch { _o2u(); } });
 }
 function _o2s(_oe) { return new Promise((_o2u, rej) => { const _o15 = new FileReader(); _o15.onload = () => _o2u(_o15.result); _o15.onerror = () => rej(_o15.error); _o15.readAsDataURL(_oe); }); }
-async function _o35(_o12) {
+async function _o36(_o12) {
 const url = URL.createObjectURL(_o12);
 try {
 const _o1f = await new Promise((_o2u, rej) => { const _o1d = new Image(); _o1d.onload = () => _o2u(_o1d); _o1d.onerror = () => rej(new Error('Không đọc được ảnh')); _o1d.src = url; });
@@ -170,7 +170,7 @@ return { dataUrl: await _o2s(_oe), mime, ext: mime === 'image/webp' ? 'webp' : '
 } finally { URL.revokeObjectURL(url); }
 }
 const _oc = (dataUrl) => { const _ob = atob(String(dataUrl).split(',')[1] || ''); const _o27 = new Uint8Array(_ob.length); for (let _o1d = 0; _o1d < _ob.length; _o1d++) _o27[_o1d] = _ob.charCodeAt(_o1d); return _o27; };
-async function _o2e(cfg) { for (const _o3j of L.allImages(cfg)) if (_o3j.img.kind === 'local') await _o1h(_o3j.img.id); }
+async function _o2e(cfg) { for (const _o3k of L.allImages(cfg)) if (_o3k.img.kind === 'local') await _o1h(_o3k.img.id); }
 export async function mount(el, ctx) {
 ensureCss();
 S.ensureSalesCss();
@@ -198,9 +198,9 @@ const { plans, policy } = env.plansFor(_o28);
 return { project: _o28, plans, policy, projects: (cfg.projects || []).map((id) => env.project(id)).filter(Boolean), cfg: env.cfg, today: env.today, inventory };
 };
 const _o2y = (cfg) => K.setSetting(L.KEY_PREFIX + cfg.id, LO.stampOwner(ctx, { ...cfg, updated_at: Date.now() }));
-const _o3g = () => !!(ctx.packs && typeof ctx.packs.enabled === 'function' && ctx.packs.enabled('leads'));
+const _o3h = () => !!(ctx.packs && typeof ctx.packs.enabled === 'function' && ctx.packs.enabled('leads'));
 const _o21 = () => (LO.isAdmin(ctx) ? '' : LO.meId(ctx));
-const _oa = () => !_o3g() && _o29().filter(countsToLimit).filter((_og) => LO.ownerOf(_og) === _o21()).length >= BASIC_MAX;
+const _oa = () => !_o3h() && _o29().filter(countsToLimit).filter((_og) => LO.ownerOf(_og) === _o21()).length >= BASIC_MAX;
 const _o1q = () => !!(ctx.packs && typeof ctx.packs.def === 'function' && (ctx.packs.def('leads') || {}).hidden);
 const appT0 = AP.appTarget(typeof location !== 'undefined' ? location.hostname : '', config);
 const appT = LO.isAdmin(ctx) ? appT0 : null;
@@ -224,11 +224,11 @@ try { await AP.workerCall(appT, 'go', { page: slug, id_token: _o2j.id_token }); 
 }
 const _o22 = () => myLinkBox(K, ctx, { appT: appT0, serverUrl, onClone: async (raw) => { const cfg = LO.cloneAsMine(ctx, L.normalizeLanding(raw), K.newId()); await _o2y(cfg); K.toast('Đã nhân bản – ảnh tải từ máy của người tạo không đi kèm, thay ảnh nếu cần', 'ok'); _ox(cfg); } });
 if (!LO.canPublish(ctx)) return _o1u();
+let ownerSel = '';
 const _o2p = S.hashParams();
 const open = _o2p.get('id') && _o29().find((_og) => _og.id === _o2p.get('id'));
 if (open) _ox(open); else _o1w();
 return _o2w;
-let ownerSel = '';
 function _o1w() {
 const all = _o29();
 if (ownerSel && !LO.ownersIn(all).includes(ownerSel)) ownerSel = '';
@@ -248,7 +248,7 @@ K.button('Xoá', () => remove(_og), { kind: 'ghost', testid: 'lp-del-' + _og.id 
 _o2w.replaceChildren(
 _o22(),
 h('div', { class: 'lb-row lb-sp' }, h('h2', null, 'Trình tạo landing'), K.button('Tạo trang mới', () => (_oa() ? _o1r() : _ok()), { kind: 'primary', icon: 'plus', testid: 'lp-new' })),
-_o3g() ? null : h('div', { class: 'lb-row', 'data-testid': 'lp-plan-row' }, h('p', { class: 'lb-muted', 'data-testid': 'lp-plan' }, planText(all.filter(countsToLimit).length) + (_o1q() ? '' : ' Thêm trang: bật ' + LEADS_PACK + '.')),
+_o3h() ? null : h('div', { class: 'lb-row', 'data-testid': 'lp-plan-row' }, h('p', { class: 'lb-muted', 'data-testid': 'lp-plan' }, planText(all.filter(countsToLimit).length) + (_o1q() ? '' : ' Thêm trang: bật ' + LEADS_PACK + '.')),
 _o1q() ? null : K.button('Mở Gói chức năng', () => K.nav('settings/packs'), { kind: 'ghost', small: true, icon: 'puzzle', testid: 'lp-plan-enable' })),
 h('p', { class: 'lb-muted' }, 'Trang giới thiệu dự án / căn ký gửi / sự kiện / trang cá nhân: tự điền từ Thông tin dự án, khách để lại số là về thẳng app của anh/chị (máy chủ Google riêng) + báo Telegram.'),
 h('div', { class: 'lb-note' }, 'Thông tin dự án trên trang do anh/chị chịu trách nhiệm: kiểm tra giá, chính sách, pháp lý với tài liệu của chủ đầu tư trước khi xuất bản. Ảnh mẫu là ảnh minh hoạ trung tính – nên thay bằng ảnh tự chụp.'),
@@ -270,9 +270,9 @@ function _ok() {
 const st = { step: 1, goals: ['so_cap'], tpl: null, picked: false, project: (env.projects.find(S.sellable) || {}).id || '', info: null };
 const body = h('div', { class: 'lb-wiz' });
 const _o1y = K.modal({ title: 'Tạo trang mới', testid: 'lp-new-modal', wide: true, body });
-const _o37 = (n, title) => h('div', { class: 'lb-wiz-h' }, h('span', { class: 'lb-wiz-n' }, n + '/3'), h('h3', null, title));
+const _o38 = (n, title) => h('div', { class: 'lb-wiz-h' }, h('span', { class: 'lb-wiz-n' }, n + '/3'), h('h3', null, title));
 const nav = (back, next) => h('div', { class: 'lb-row lb-sp lb-wiz-nav' }, back || h('span'), next);
-const _oq = () => { body.replaceChildren(...(st.step === 1 ? _o1b() : st.step === 2 ? _o3d() : _o2i())); try { body.scrollIntoView({ block: 'start' }); } catch { } };
+const _oq = () => { body.replaceChildren(...(st.step === 1 ? _o1b() : st.step === 2 ? _o3e() : _o2i())); try { body.scrollIntoView({ block: 'start' }); } catch { } };
 function _o1b() {
 const box = h('div', { class: 'lb-goals', role: 'group', 'aria-label': 'Mục tiêu trang' });
 const next = K.button('Tiếp: chọn mẫu', () => { if (!st.picked) st.tpl = LG.pickTemplate(st.goals); st.step = 2; _oq(); }, { kind: 'primary', icon: 'next', testid: 'lp-new-next' });
@@ -280,7 +280,7 @@ const _o2a = () => {
 box.replaceChildren(...LG.GOALS.map((_o17) => {
 const I = LG.GOAL_INFO[_o17], on = st.goals.includes(_o17);
 return h('button', { type: 'button', class: 'lb-goal' + (on ? ' on' : ''), role: 'checkbox', 'aria-checked': String(on), 'data-testid': 'lp-goal-' + _o17,
-onclick: () => { st.goals = on ? st.goals.filter((_o3j) => _o3j !== _o17) : LG.goalsOf([...st.goals, _o17]); if (on && !st.goals.length) st.goals = []; _o2a(); } },
+onclick: () => { st.goals = on ? st.goals.filter((_o3k) => _o3k !== _o17) : LG.goalsOf([...st.goals, _o17]); if (on && !st.goals.length) st.goals = []; _o2a(); } },
 h('span', { class: 'lb-goal-i', 'aria-hidden': 'true' }, I.icon), h('span', null, h('b', null, I.title), h('small', null, I.desc)), h('span', { class: 'lb-goal-ck', 'aria-hidden': 'true' }, on ? '✓' : ''));
 }));
 next.disabled = !st.goals.length;
@@ -288,9 +288,9 @@ hint.textContent = st.goals.length >= 2 ? '✓ Chọn ' + st.goals.length + ' m�
 };
 const hint = h('p', { class: 'lb-muted', 'data-testid': 'lp-goal-hint' });
 _o2a();
-return [_o37(1, 'Trang này để làm gì?'), box, hint, nav(null, next)];
+return [_o38(1, 'Trang này để làm gì?'), box, hint, nav(null, next)];
 }
-function _o3d() {
+function _o3e() {
 if (!st.tpl) st.tpl = LG.pickTemplate(st.goals);
 const grid = h('div', { class: 'lb-tpl', role: 'radiogroup', 'aria-label': 'Mẫu trang' });
 const basic = h('div', { class: 'lb-tpl', role: 'radiogroup', 'aria-label': 'Mẫu cơ bản' });
@@ -310,23 +310,23 @@ h('div', { class: 'lb-tc-act' }, K.button('Xem thử', () => _o2f(id, _o2c), { k
 const _o2a = () => {
 grid.replaceChildren(...LG.sortTemplates(L.MAIN_TEMPLATE_IDS, st.goals).map(card));
 basic.replaceChildren(...L.BASIC_TEMPLATE_IDS.map(card));
-for (const _o38 of [...grid.querySelectorAll('.lb-swatch')]) { const [_o4, _ob] = _o38.children; _o4.style.background = _o38.dataset.c1; _ob.style.background = _o38.dataset.c2; }
+for (const _o39 of [...grid.querySelectorAll('.lb-swatch')]) { const [_o4, _ob] = _o39.children; _o4.style.background = _o39.dataset.c1; _ob.style.background = _o39.dataset.c2; }
 };
 _o2a();
 const more = h('details', { class: 'lb-more', 'data-testid': 'lp-tpl-basic', open: L.BASIC_TEMPLATE_IDS.includes(st.tpl) }, h('summary', null, 'Mẫu cơ bản: dự án, ký gửi 1 căn, sự kiện mở bán, trang cá nhân'), basic);
-return [_o37(2, 'Chọn mẫu'), grid, more,
+return [_o38(2, 'Chọn mẫu'), grid, more,
 nav(K.button('Mục tiêu', () => { st.step = 1; _oq(); }, { kind: 'ghost', icon: 'back', testid: 'lp-new-back' }),
 K.button('Tiếp: chọn dự án', () => { st.step = 3; _oq(); }, { kind: 'primary', icon: 'next', testid: 'lp-new-next' }))];
 }
 function _o2i() {
-const _o33 = K.select([['', '— Không gắn dự án —'], ...env.projects.map((_o28) => [_o28.id, _o28.name + (_o28.price ? ' · ' + L.priceLabel(_o28) : '')])], st.project, { 'data-testid': 'lp-new-project' });
+const _o34 = K.select([['', '— Không gắn dự án —'], ...env.projects.map((_o28) => [_o28.id, _o28.name + (_o28.price ? ' · ' + L.priceLabel(_o28) : '')])], st.project, { 'data-testid': 'lp-new-project' });
 const gapBox = h('div', { 'aria-live': 'polite' });
 const infoCb = h('input', { type: 'checkbox', 'data-testid': 'lp-new-info' });
 const _o1z = L.isMainTemplate(st.tpl);
 const infoRow = _o1z ? h('label', { class: 'lb-sw lb-info' }, infoCb, h('span', null, h('b', null, 'Chỉ giới thiệu'), ' – ẩn giá, chính sách; khách chỉ để lại số điện thoại')) : null;
 const _or = () => {
-st.project = _o33.value;
-const _o28 = env.project(_o33.value);
+st.project = _o34.value;
+const _o28 = env.project(_o34.value);
 if (st.info == null || !st.infoTouched) { st.info = _o1z ? !(_o28 && _o28.price) : false; infoCb.checked = st.info; }
 if (!_o28) { gapBox.replaceChildren(env.projects.length ? h('p', { class: 'lb-muted' }, 'Không gắn dự án: trang giới thiệu chung, tự ẩn bảng giá.') : h('div', { class: 'lb-gap', role: 'status', 'data-testid': 'lp-new-noproj' }, 'Chưa có dự án nào – bấm "Thêm dự án bằng AI" (gõ tên dự án) hoặc thêm tay ở Thông tin dự án. Trang ký gửi / sự kiện / cá nhân tạo được ngay.', h('div', { class: 'lb-row' }, K.button('Thêm dự án', () => { _o1y.close(); K.nav('#/sales/catalog?add=1'); }, { icon: 'plus', small: true, testid: 'lp-new-add-project' })))); return; }
 const { plans, policy } = env.plansFor(_o28);
@@ -338,14 +338,14 @@ h('div', { class: 'lb-row' }, K.button('Mở dự án trong Thông tin dự án'
 : h('div', { class: 'lb-okl', 'data-testid': 'lp-new-gaps', 'data-gaps': '' }, `✓ "${_o28.name}" đã có giá, loại căn, chính sách và vị trí.`));
 };
 infoCb.addEventListener('change', () => { st.info = infoCb.checked; st.infoTouched = true; });
-_o33.addEventListener('change', _or);
+_o34.addEventListener('change', _or);
 const _o7 = K.button('Thêm dự án bằng AI', () => _o26((pid) => { st.project = pid; st.infoTouched = false; _oq(); }), { icon: 'sparkle', testid: 'lp-ai-add' });
 const listNote = st.goals.includes('thu_cap') ? h('p', { class: 'lb-note', 'data-testid': 'lp-new-listnote' }, inventory.length
 ? `🔑 Rổ hàng lấy sẵn ${inventory.length} căn đang chào trong Giỏ hàng thứ cấp. Dán thêm căn từ Excel trong trình sửa (nhóm "Rổ hàng").`
 : '🔑 Rổ hàng: dán danh sách căn từ Excel trong trình sửa (nhóm "Rổ hàng"). Chưa có căn thì trang hiện ô nhận nhu cầu.') : null;
 const _ol = K.button('Tạo trang', async () => {
 if (_oa()) { _o1y.close(); _o1r(); return; }
-const _o28 = env.project(_o33.value);
+const _o28 = env.project(_o34.value);
 const { plans } = env.plansFor(_o28);
 const cfg = L.newLanding({ id: K.newId(), template: st.tpl, project: _o28, profile, data: { plans, cfg: env.cfg }, goals: st.goals, infoOnly: _o1z ? st.info : null });
 await _o2y(cfg);
@@ -353,8 +353,8 @@ _o1y.close();
 _ox(cfg);
 }, { kind: 'primary', icon: 'check', testid: 'lp-new-create' });
 _or();
-return [_o37(3, 'Dự án trên trang'),
-h('label', { class: 'lb-f' }, h('span', null, 'Dự án (tự điền giá, chính sách, vị trí)'), _o33),
+return [_o38(3, 'Dự án trên trang'),
+h('label', { class: 'lb-f' }, h('span', null, 'Dự án (tự điền giá, chính sách, vị trí)'), _o34),
 h('div', { class: 'lb-row' }, _o7), gapBox, infoRow, listNote,
 nav(K.button('Mẫu', () => { st.step = 2; _oq(); }, { kind: 'ghost', icon: 'back', testid: 'lp-new-back' }), _ol)];
 }
@@ -372,20 +372,20 @@ _o16.addEventListener('load', () => { try { _o16.contentWindow.postMessage({ t: 
 const box = h('div', { class: 'lb-phone' }, _o16);
 const stage = h('div', { class: 'lb-stage' }, box);
 let device = 'phone', _o2v = null;
-const seg = h('div', { class: 'lb-seg', role: 'group', 'aria-label': 'Khung xem' });
-const _o32 = (d, label) => h('button', { type: 'button', class: device === d ? 'on' : '', 'aria-pressed': String(device === d), 'data-testid': 'lp-mau-view-' + d, onclick: () => { device = d; layout(); } }, label);
+const _o32 = h('div', { class: 'lb-seg', role: 'group', 'aria-label': 'Khung xem' });
+const _o33 = (d, label) => h('button', { type: 'button', class: device === d ? 'on' : '', 'aria-pressed': String(device === d), 'data-testid': 'lp-mau-view-' + d, onclick: () => { device = d; layout(); } }, label);
 function layout() {
-seg.replaceChildren(_o32('phone', '📱 Điện thoại'), _o32('desk', '🖥️ Máy tính'));
+_o32.replaceChildren(_o33('phone', '📱 Điện thoại'), _o33('desk', '🖥️ Máy tính'));
 if (_o2v) { _o2v.disconnect(); _o2v = null; }
 box.dataset.device = device;
 if (device === 'phone') { box.className = 'lb-phone'; box.style.height = ''; _o16.style.transform = ''; return; }
 box.className = 'lb-desk';
-const fit = () => { const _o3i = box.clientWidth || 600; const _o1o = Math.min(1, _o3i / 1280); _o16.style.transform = `scale(${_o1o})`; box.style.height = Math.round(800 * _o1o) + 'px'; };
+const fit = () => { const _o3j = box.clientWidth || 600; const _o1o = Math.min(1, _o3j / 1280); _o16.style.transform = `scale(${_o1o})`; box.style.height = Math.round(800 * _o1o) + 'px'; };
 fit();
 if (typeof ResizeObserver !== 'undefined') { _o2v = new ResizeObserver(fit); _o2v.observe(box); }
 }
 const _o1y = K.modal({ title: 'Xem thử: ' + T.icon + ' ' + T.title, testid: 'lp-mau-modal', wide: true, body: h('div', { class: 'lb-mv' },
-h('div', { class: 'lb-row lb-sp' }, h('span', { class: 'lb-muted' }, 'Dữ liệu mẫu (dự án giả) – trang thật tự điền từ dự án anh/chị chọn ở bước sau.'), seg),
+h('div', { class: 'lb-row lb-sp' }, h('span', { class: 'lb-muted' }, 'Dữ liệu mẫu (dự án giả) – trang thật tự điền từ dự án anh/chị chọn ở bước sau.'), _o32),
 stage,
 h('div', { class: 'lb-row lb-sp' },
 K.button('Đóng', () => close(), { kind: 'ghost', icon: 'close', testid: 'lp-mau-close' }),
@@ -409,7 +409,7 @@ const box = h('div', { class: 'lb-card', 'data-testid': 'lp-sale-codes' }, h('h3
 K.api('landing.sale_codes').then((list) => {
 box.replaceChildren(h('h3', null, 'Mã riêng từng sale'),
 h('p', { class: 'lb-muted' }, 'Thêm ?s=<mã> vào cuối địa chỉ trang → khách để lại số qua link đó tự giao cho sale đó (Telegram báo cả Quản trị và sale). Sale xem link của mình trong mục này trên máy của họ.'),
-h('div', { class: 'lb-links' }, (list || []).map((_o3f) => h('div', { class: 'lb-link' }, h('b', null, _o3f.full_name || _o3f.username), h('span', { class: 'lb-muted' }, roleLabel(_o3f.role)), h('code', { 'data-testid': 'lp-code-' + _o3f.username }, 's=' + _o3f.code)))));
+h('div', { class: 'lb-links' }, (list || []).map((_o3g) => h('div', { class: 'lb-link' }, h('b', null, _o3g.full_name || _o3g.username), h('span', { class: 'lb-muted' }, roleLabel(_o3g.role)), h('code', { 'data-testid': 'lp-code-' + _o3g.username }, 's=' + _o3g.code)))));
 }).catch(() => box.replaceChildren(h('h3', null, 'Mã riêng từng sale'), h('p', { class: 'lb-muted' }, 'Máy chủ chưa có chức năng này – cần cập nhật máy chủ.')));
 return box;
 }
@@ -431,31 +431,31 @@ await _o2e(cfg);
 let _o2z = 0, paintT = 0;
 let device = 'phone';
 try { const v = localStorage.getItem(_o1); if (v === 'desk') device = 'desk'; } catch { }
-const _o3b = (section) => {
+const _o3c = (section) => {
 if (section && (cfg.samples || []).includes(section)) cfg = L.clearSample(cfg, section);
 clearTimeout(_o2z); _o2z = setTimeout(() => _o2y(cfg), 600);
 clearTimeout(paintT); paintT = setTimeout(() => { _o2a(); if (_o2m) _ou(); }, 200);
 };
 let _o2m = false;
-const set = (path, v, section) => { const _o1p = path.split('.'); let o = cfg; for (let _o1d = 0; _o1d < _o1p.length - 1; _o1d++) o = o[_o1p[_o1d]]; o[_o1p.at(-1)] = v; _o3b(section); };
+const set = (path, v, section) => { const _o1p = path.split('.'); let o = cfg; for (let _o1d = 0; _o1d < _o1p.length - 1; _o1d++) o = o[_o1p[_o1d]]; o[_o1p.at(-1)] = v; _o3c(section); };
 const get = (path) => path.split('.').reduce((o, _o1o) => (o == null ? o : o[_o1o]), cfg);
 const _o16 = h('iframe', { title: 'Xem trước trang', 'data-testid': 'lp-frame' });
 const stage = h('div', { class: 'lb-stage' });
-const _o32 = (id, label) => h('button', { type: 'button', class: device === id ? 'on' : '', 'data-testid': 'lp-view-' + id, onclick: () => { device = id; try { localStorage.setItem(_o1, id); } catch { } layout(); } }, label);
-const seg = h('div', { class: 'lb-seg' });
-const _o2n = h('div', { class: 'lb-pv lb-hide' }, h('div', { class: 'lb-row lb-sp' }, h('h3', null, 'Xem trước'), seg), stage,
+const _o33 = (id, label) => h('button', { type: 'button', class: device === id ? 'on' : '', 'data-testid': 'lp-view-' + id, onclick: () => { device = id; try { localStorage.setItem(_o1, id); } catch { } layout(); } }, label);
+const _o32 = h('div', { class: 'lb-seg' });
+const _o2n = h('div', { class: 'lb-pv lb-hide' }, h('div', { class: 'lb-row lb-sp' }, h('h3', null, 'Xem trước'), _o32), stage,
 h('p', { class: 'lb-muted' }, 'Bản xem trước: bấm Gửi trên form = gửi thử vào app (khách có nhãn "thử"). Ảnh dán link chỉ hiện ở trang thật.'));
 let _o2v = null;
 const box = h('div', { class: 'lb-phone' }, _o16);
 stage.replaceChildren(box);
 let _o2b = null;
 function layout() {
-seg.replaceChildren(_o32('phone', '📱 Điện thoại'), _o32('desk', '🖥️ Máy tính'));
+_o32.replaceChildren(_o33('phone', '📱 Điện thoại'), _o33('desk', '🖥️ Máy tính'));
 if (_o2v) { _o2v.disconnect(); _o2v = null; }
 if (device === 'phone') { box.className = 'lb-phone'; box.style.height = ''; _o16.style.transform = ''; }
 else {
 box.className = 'lb-desk';
-const fit = () => { const _o3i = box.clientWidth || 600; const _o1o = Math.min(1, _o3i / 1280); _o16.style.transform = `scale(${_o1o})`; box.style.height = Math.round(800 * _o1o) + 'px'; };
+const fit = () => { const _o3j = box.clientWidth || 600; const _o1o = Math.min(1, _o3j / 1280); _o16.style.transform = `scale(${_o1o})`; box.style.height = Math.round(800 * _o1o) + 'px'; };
 fit();
 if (typeof ResizeObserver !== 'undefined') { _o2v = new ResizeObserver(fit); _o2v.observe(box); }
 }
@@ -465,19 +465,19 @@ function _o2a() {
 if (!_o16.isConnected) return;
 const data = dataFor(cfg);
 const { html, css, cfgJson } = L.renderPage(cfg, data, { target: 'preview', imgSrc: (_o1f) => (mem.get(_o1f.id) || {}).dataUrl || '' });
-const _o36 = html + '\u0000' + css + '\u0000' + cfgJson;
-if (_o2b === _o36) return;
-_o2b = _o36;
-let _o3k = 0;
-try { _o3k = _o16.contentWindow ? _o16.contentWindow.scrollY : 0; } catch { _o3k = 0; }
+const _o37 = html + '\u0000' + css + '\u0000' + cfgJson;
+if (_o2b === _o37) return;
+_o2b = _o37;
+let _o3l = 0;
+try { _o3l = _o16.contentWindow ? _o16.contentWindow.scrollY : 0; } catch { _o3l = 0; }
 _o16.onload = () => {
-const _o3i = _o16.contentWindow, d = _o16.contentDocument;
-if (!_o3i || !d) return;
-try { const _o34 = new _o3i.CSSStyleSheet(); _o34.replaceSync(css); d.adoptedStyleSheets = [_o34]; } catch { }
+const _o3j = _o16.contentWindow, d = _o16.contentDocument;
+if (!_o3j || !d) return;
+try { const _o35 = new _o3j.CSSStyleSheet(); _o35.replaceSync(css); d.adoptedStyleSheets = [_o35]; } catch { }
 try {
-R.lpBoot(_o3i, d, cfgJson, { preview: true, notify: (t) => K.toast(t), send: (_o28) => K.api('landing.lead', _o28).then((_o2r) => { K.toast('Đã gửi thử – khách nằm trong danh sách Khách hàng (nhãn "thử")', 'ok'); return _o2r; }) });
+R.lpBoot(_o3j, d, cfgJson, { preview: true, notify: (t) => K.toast(t), send: (_o28) => K.api('landing.lead', _o28).then((_o2r) => { K.toast('Đã gửi thử – khách nằm trong danh sách Khách hàng (nhãn "thử")', 'ok'); return _o2r; }) });
 } catch (e) { ctx.errors && ctx.errors.report && ctx.errors.report('warn', 'landing.preview', String(e && e.message || e)); }
-try { _o3i.scrollTo(0, _o3k); } catch { }
+try { _o3j.scrollTo(0, _o3l); } catch { }
 _o16.dataset.ready = String(Date.now());
 };
 _o16.srcdoc = html;
@@ -486,9 +486,9 @@ const _o10 = (label, path, section, o = {}) => {
 const inp = h(o.area ? 'textarea' : 'input', { type: o.type || 'text', value: get(path) ?? '', maxlength: o.max || (o.area ? 2000 : 200), placeholder: o.ph || '', 'data-testid': 'lp-f-' + path.replace(/\./g, '-'), inputmode: o.inputmode, autocomplete: o.autocomplete });
 if (o.area) inp.value = get(path) ?? '';
 const hint = o.count ? h('small', null) : (o.help ? h('small', null, o.help) : null);
-const _o3h = () => { if (o.count) hint.textContent = `${inp.value.length}/${o.count} ký tự` + (o.help ? ' · ' + o.help : ''); };
-inp.addEventListener('input', () => { set(path, o.num ? Number(String(inp.value).replace(',', '.')) || 0 : inp.value, section); _o3h(); if (o.on) o.on(inp.value); });
-_o3h();
+const _o3i = () => { if (o.count) hint.textContent = `${inp.value.length}/${o.count} ký tự` + (o.help ? ' · ' + o.help : ''); };
+inp.addEventListener('input', () => { set(path, o.num ? Number(String(inp.value).replace(',', '.')) || 0 : inp.value, section); _o3i(); if (o.on) o.on(inp.value); });
+_o3i();
 return h('label', { class: 'lb-f' }, h('span', null, label), inp, hint);
 };
 const _oz = (label, path) => {
@@ -507,7 +507,7 @@ const _o12 = h('input', { type: 'file', accept: 'image/*', hidden: true, 'data-t
 _o12.addEventListener('change', async () => {
 const _oy = _o12.files && _o12.files[0]; if (!_oy) return;
 try {
-const _o2t = await _o35(_oy);
+const _o2t = await _o36(_oy);
 const id = 'i' + K.newId().slice(-10);
 await _o1j(id, _o2t);
 set(path, { kind: 'local', id, name: String(_oy.name || '').slice(0, 80) });
@@ -518,13 +518,13 @@ _o12.value = '';
 });
 function _oq() {
 const _o1f = get(path);
-let _o3a;
-if (!_o1f) _o3a = h('div', { class: 'lb-thumb' }, 'Chưa có ảnh');
-else if (_o1f.kind === 'local' && mem.get(_o1f.id)) _o3a = h('div', { class: 'lb-thumb' }, h('img', { src: mem.get(_o1f.id).dataUrl, alt: '' }));
-else if (_o1f.kind === 'local') _o3a = h('div', { class: 'lb-thumb' }, 'Ảnh ở máy khác');
-else if (_o1f.kind === 'url') _o3a = h('div', { class: 'lb-thumb', title: _o1f.url }, '🔗 Ảnh từ link');
-else _o3a = h('div', { class: 'lb-thumb' }, h('img', { src: L.sampleSvg(_o1f.seed, (env.project(cfg.project_id) || {}).hue, _o1f.look || 'city'), alt: '' }), h('span', { class: 'lb-mau' }, 'Mẫu'));
-box.replaceChildren(_o3a, h('div', { class: 'lb-row' },
+let _o3b;
+if (!_o1f) _o3b = h('div', { class: 'lb-thumb' }, 'Chưa có ảnh');
+else if (_o1f.kind === 'local' && mem.get(_o1f.id)) _o3b = h('div', { class: 'lb-thumb' }, h('img', { src: mem.get(_o1f.id).dataUrl, alt: '' }));
+else if (_o1f.kind === 'local') _o3b = h('div', { class: 'lb-thumb' }, 'Ảnh ở máy khác');
+else if (_o1f.kind === 'url') _o3b = h('div', { class: 'lb-thumb', title: _o1f.url }, '🔗 Ảnh từ link');
+else _o3b = h('div', { class: 'lb-thumb' }, h('img', { src: L.sampleSvg(_o1f.seed, (env.project(cfg.project_id) || {}).hue, _o1f.look || 'city'), alt: '' }), h('span', { class: 'lb-mau' }, 'Mẫu'));
+box.replaceChildren(_o3b, h('div', { class: 'lb-row' },
 K.button('Tải ảnh lên', () => _o12.click(), { kind: 'ghost' }),
 K.button('Dán link', () => {
 const inp = h('input', { type: 'url', value: _o1f && _o1f.kind === 'url' ? _o1f.url : '', placeholder: 'https://…', 'data-testid': 'lp-url-input' });
@@ -533,9 +533,9 @@ const _o1y = K.modal({ title: 'Ảnh từ đường link', testid: 'lp-url-modal
 h('p', { class: 'lb-muted' }, 'Ảnh trên Google Drive: bấm Chia sẻ → "Bất kỳ ai có đường liên kết" → Sao chép đường liên kết rồi dán vào đây. Link https khác cũng dùng được.'),
 h('label', { class: 'lb-f' }, h('span', null, 'Link ảnh'), inp), err,
 h('div', { class: 'lb-row' }, K.button('Dùng ảnh này', () => {
-const _o3f = L.imageUrl(inp.value);
-if (!_o3f) { err.textContent = 'Link ảnh phải bắt đầu bằng https://'; return; }
-set(path, { kind: 'url', url: _o3f }); _oq(); _o1y.close();
+const _o3g = L.imageUrl(inp.value);
+if (!_o3g) { err.textContent = 'Link ảnh phải bắt đầu bằng https://'; return; }
+set(path, { kind: 'url', url: _o3g }); _oq(); _o1y.close();
 }, { kind: 'primary', testid: 'lp-url-ok' }))] });
 }, { kind: 'ghost' }),
 allowSample ? K.button('Ảnh mẫu', () => { set(path, { kind: 'sample', seed: path + Date.now().toString(36).slice(-3), look: (_o1f && _o1f.look) || 'city' }); _oq(); }, { kind: 'ghost' }) : null,
@@ -555,8 +555,8 @@ gallery: () => {
 const box = h('div');
 const _oq = () => {
 const imgs = cfg.s.gallery.images || [];
-box.replaceChildren(...imgs.map((_, _o1d) => h('div', null, _o1i('Ảnh ' + (_o1d + 1), 's.gallery.images.' + _o1d), K.button('Bỏ ảnh ' + (_o1d + 1), () => { cfg.s.gallery.images.splice(_o1d, 1); _o3b(); _oq(); }, { kind: 'ghost' }))),
-imgs.length < 9 ? K.button('＋ Thêm ảnh', () => { cfg.s.gallery.images.push({ kind: 'sample', seed: 'g' + Date.now().toString(36), look: 'city' }); _o3b(); _oq(); }, { kind: 'ghost', testid: 'lp-gal-add' }) : null);
+box.replaceChildren(...imgs.map((_, _o1d) => h('div', null, _o1i('Ảnh ' + (_o1d + 1), 's.gallery.images.' + _o1d), K.button('Bỏ ảnh ' + (_o1d + 1), () => { cfg.s.gallery.images.splice(_o1d, 1); _o3c(); _oq(); }, { kind: 'ghost' }))),
+imgs.length < 9 ? K.button('＋ Thêm ảnh', () => { cfg.s.gallery.images.push({ kind: 'sample', seed: 'g' + Date.now().toString(36), look: 'city' }); _o3c(); _oq(); }, { kind: 'ghost', testid: 'lp-gal-add' }) : null);
 };
 _oq();
 return [box];
@@ -582,7 +582,7 @@ listings: () => [_o10('Tiêu đề', 's.listings.heading', null, { max: 120 }), 
 kygui: () => [_o10('Tiêu đề', 's.kygui.heading', null, { max: 120 }), _o10('Dòng giải thích', 's.kygui.sub', null, { area: true, max: 300 }), _o10('Chữ trên nút', 's.kygui.button', null, { max: 40 })],
 projects: () => [h('div', { class: 'lb-col' }, env.projects.length ? null : h('p', { class: 'lb-note', 'data-testid': 'lp-proj-none' }, 'Chưa có dự án nào – thêm ở Thông tin dự án rồi tick ở đây.'), env.projects.map((_o28) => {
 const cb = h('input', { type: 'checkbox', checked: cfg.projects.includes(_o28.id), 'data-testid': 'lp-proj-' + _o28.id });
-cb.addEventListener('change', () => { cfg.projects = cb.checked ? [...new Set([...cfg.projects, _o28.id])].slice(0, 12) : cfg.projects.filter((_o3j) => _o3j !== _o28.id); _o3b(); });
+cb.addEventListener('change', () => { cfg.projects = cb.checked ? [...new Set([...cfg.projects, _o28.id])].slice(0, 12) : cfg.projects.filter((_o3k) => _o3k !== _o28.id); _o3c(); });
 return h('label', { class: 'lb-sw' }, cb, h('span', null, _o28.name));
 }))]
 };
@@ -599,8 +599,8 @@ function _ov() {
 _o30.replaceChildren(...cfg.order.map((id, _o1d) => {
 if (!_o31(id)) return null;
 const cb = h('input', { type: 'checkbox', checked: !!cfg.on[id], disabled: id === 'hero', 'aria-label': 'Bật ' + L.SECTIONS[id], 'data-testid': 'lp-on-' + id });
-cb.addEventListener('change', () => { cfg.on[id] = cb.checked; _o3b(); });
-const _o20 = (d) => { let _o1m = _o1d + d; while (_o1m > 0 && _o1m < cfg.order.length && !_o31(cfg.order[_o1m])) _o1m += d; if (_o1m < 1 || _o1m >= cfg.order.length || _o1d === 0) return; const o = cfg.order.slice(); [o[_o1d], o[_o1m]] = [o[_o1m], o[_o1d]]; cfg.order = o; _o3b(); _ov(); };
+cb.addEventListener('change', () => { cfg.on[id] = cb.checked; _o3c(); });
+const _o20 = (d) => { let _o1m = _o1d + d; while (_o1m > 0 && _o1m < cfg.order.length && !_o31(cfg.order[_o1m])) _o1m += d; if (_o1m < 1 || _o1m >= cfg.order.length || _o1d === 0) return; const o = cfg.order.slice(); [o[_o1d], o[_o1m]] = [o[_o1m], o[_o1d]]; cfg.order = o; _o3c(); _ov(); };
 const _o1c = h('div', { class: 'lb-sec' }, h('label', { class: 'lb-sw' }, cb), h('span', { class: 'lb-t' }, L.SECTIONS[id]),
 (cfg.samples || []).includes(id) ? h('span', { class: 'lb-mau', 'data-testid': 'lp-mau-' + id }, 'Mẫu') : null,
 _o1d > 0 ? h('button', { type: 'button', class: 'lb-ic', 'aria-label': 'Đưa lên', disabled: _o1d < 2, title: _o1d < 2 ? 'Mục đầu trang (ảnh bìa) đứng yên' : 'Đưa lên', onclick: (e) => { e.preventDefault(); _o20(-1); } }, K.icon('up', 18) || '↑') : null,
@@ -615,7 +615,7 @@ _ov();
 const _o2l = h('div', { class: 'lb-pub', 'data-testid': 'lp-publish' });
 const _o1g = async () => {
 const _o27 = {};
-for (const _o3j of L.allImages(cfg)) if (_o3j.img.kind === 'local') { const _o2r = await _o1h(_o3j.img.id); if (_o2r) _o27[_o3j.img.id] = _o2r; }
+for (const _o3k of L.allImages(cfg)) if (_o3k.img.kind === 'local') { const _o2r = await _o1h(_o3k.img.id); if (_o2r) _o27[_o3k.img.id] = _o2r; }
 return _o27;
 };
 const _o1n = async (fix, close) => {
@@ -650,7 +650,7 @@ const bytes = zipStore(files.map((_oy) => ({ name: cfg.slug + '/' + _oy.name, da
 const _oe = new Blob([bytes], { type: 'application/zip' });
 const _o4 = document.createElement('a'); _o4.href = URL.createObjectURL(_oe); _o4.download = cfg.slug + '.zip'; _o4.rel = 'noopener';
 document.body.appendChild(_o4); _o4.click(); _o4.remove(); setTimeout(() => URL.revokeObjectURL(_o4.href), 4000);
-cfg.published = { ...cfg.published, zip: { at: Date.now() } }; _o3b();
+cfg.published = { ...cfg.published, zip: { at: Date.now() } }; _o3c();
 K.toast('Đã tải ' + cfg.slug + '.zip – làm theo hướng dẫn trong tệp HUONG_DAN_DUA_LEN_MANG.txt', 'ok');
 }
 async function quickPublish() {
@@ -664,7 +664,7 @@ const _o25 = cfg.published && cfg.published.gas && cfg.published.gas.slug;
 const _o2r = await K.api('landing.publish', { slug: cfg.slug, html, landing_id: cfg.id, title: cfg.name });
 if (_o25 && _o25 !== cfg.slug) { try { await K.api('landing.unpublish', { slug: _o25 }); } catch { } }
 cfg.published = { ...cfg.published, gas: { slug: _o2r.slug, at: _o2r.at, url: _o2r.url || L.gasPageUrl(serverUrl, _o2r.slug) } };
-_o3b(); _ou();
+_o3c(); _ou();
 K.toast('Đã xuất bản nhanh', 'ok');
 } catch (e) { if (_o1k(e)) _o1r(e.message); else K.toast((e && e.message) || 'Chưa xuất bản được', 'warn'); }
 }
@@ -693,7 +693,7 @@ try { if (_o19 !== _o25) await K.api('landing.unpublish', { slug: _o25 }); await
 }
 cfg.published = { ...cfg.published, app: { slug: _o2r.slug, at: _o2r.at, url } };
 if (!L.normBaseUrl(cfg.seo.base_url) && L.normBaseUrl(url)) { cfg.seo.base_url = url; const _od = _o2w.querySelector('[data-testid="lp-f-seo-base_url"]'); if (_od) _od.value = url; }
-_o3b(); _ou();
+_o3c(); _ou();
 K.toast(_o25 ? 'Đã cập nhật trang – nơi khác thấy bản mới trong tối đa ' + AP.CACHE_MIN + ' phút' : 'Đã đăng trang lên địa chỉ app', 'ok');
 }
 async function _o8() {
@@ -703,13 +703,13 @@ if (!ok) return;
 let _o2u;
 try { _o2u = await _o9(slug); } catch (e) { K.toast((e && e.message) || 'Chưa gỡ được', 'warn'); return; }
 const _o28 = { ...cfg.published }; delete _o28.app; if (_o28.gas && _o28.gas.slug === slug) delete _o28.gas; cfg.published = _o28;
-_o3b(); _ou();
+_o3c(); _ou();
 K.toast(_o2u.worker ? 'Đã gỡ trang' : 'Đã gỡ trang trong máy chủ của anh/chị – link ngừng chạy chậm nhất sau ' + AP.CACHE_MIN + ' phút', 'ok');
 }
 async function unpublish() {
 const slug = cfg.published && cfg.published.gas && cfg.published.gas.slug; if (!slug) return;
 try { await K.api('landing.unpublish', { slug }); } catch (e) { K.toast((e && e.message) || 'Chưa gỡ được', 'warn'); return; }
-const _o28 = { ...cfg.published }; delete _o28.gas; cfg.published = _o28; _o3b(); _ou(); K.toast('Đã gỡ trang Xuất bản nhanh', 'ok');
+const _o28 = { ...cfg.published }; delete _o28.gas; cfg.published = _o28; _o3c(); _ou(); K.toast('Đã gỡ trang Xuất bản nhanh', 'ok');
 }
 const goConnect = () => K.nav('#/settings/connection/server');
 const fmtDay = (at) => S.todayISO(new Date(at)).split('-').reverse().join('/');
@@ -755,7 +755,7 @@ h('p', { class: 'lb-muted' }, 'Lưu ý: địa chỉ dài dạng script.google.c
 gas ? h('p', { class: 'lb-ok', 'data-testid': 'lp-gas-status' }, '✅ Đã xuất bản nhanh ' + fmtDay(gas.at) + (gas.slug !== cfg.slug ? ' (đường dẫn cũ: ' + gas.slug + ' – bấm Cập nhật trang)' : '') + '. Sửa xong bấm "Cập nhật trang".') : null,
 gasUrl ? _o1s(gasUrl, 'lp-gas', unpublish) : null);
 }
-const _o3m = () => h('ol', { class: 'lb-steps', 'data-testid': 'lp-zip-steps' },
+const _o3n = () => h('ol', { class: 'lb-steps', 'data-testid': 'lp-zip-steps' },
 h('li', null, 'Bấm "Tải gói trang (.zip)" ở trên, rồi giải nén tệp ', h('b', null, cfg.slug + '.zip'), ' (ra thư mục ', h('b', null, cfg.slug), ').'),
 h('li', null, 'Mở ', h('b', null, 'dash.cloudflare.com'), ', đăng nhập (hoặc đăng ký miễn phí) bằng email CỦA ANH/CHỊ.'),
 h('li', null, 'Vào ', h('b', null, 'Workers & Pages'), ' → ', h('b', null, 'Create'), ' → chọn ', h('b', null, 'Pages'), ' → chọn cách tải tệp lên (', h('b', null, 'Upload assets'), ' / kéo thả tệp). Tên nút có thể hơi khác theo giao diện Cloudflare.'),
@@ -768,15 +768,15 @@ const ownUrl = L.normBaseUrl(cfg.seo.base_url) || ('https://' + cfg.slug + '.pag
 const _o1t = (label, url, testid) => h('div', { class: 'lb-link' }, h('b', null, label), h('code', { 'data-testid': testid }, url), K.button('Chép', async () => { await K.copy(url); K.toast('Đã chép link', 'ok'); }, { kind: 'ghost', icon: 'copy' }));
 const imgs = Object.fromEntries([...mem.entries()]);
 const _o24 = L.checkLanding(cfg, dataFor(cfg), { server: serverUrl || (_op ? 'demo' : ''), mode: 'gas', images: imgs });
-const _o3l = L.checkLanding(cfg, dataFor(cfg), { server: serverUrl, mode: 'zip', images: imgs }).filter((_og) => !_o24.some((_o3j) => _o3j.text === _og.text) && !/máy chủ Google/.test(_og.text));
+const _o3m = L.checkLanding(cfg, dataFor(cfg), { server: serverUrl, mode: 'zip', images: imgs }).filter((_og) => !_o24.some((_o3k) => _o3k.text === _og.text) && !/máy chủ Google/.test(_og.text));
 const gas = cfg.published && cfg.published.gas;
 const gasUrl = gas ? (gas.url || L.gasPageUrl(serverUrl, gas.slug)) : '';
 const adv = [
 h('h3', null, 'Tải gói trang (.zip) – Cloudflare Pages / tên miền riêng'),
 h('p', { class: 'lb-muted' }, 'Trang tĩnh, nhanh, hợp chạy quảng cáo: chạy ở <tên-trang>.pages.dev miễn phí hoặc tên miền riêng, trên tài khoản Cloudflare của anh/chị.'),
-_o3l.length ? _oj(_o3l, null, 'lp-zip-checks') : null,
+_o3m.length ? _oj(_o3m, null, 'lp-zip-checks') : null,
 h('div', { class: 'lb-row' }, K.button('Tải gói trang (.zip)', exportZip, { kind: 'primary', icon: 'download', testid: 'lp-zip' })),
-_o3m(),
+_o3n(),
 h('details', null, h('summary', null, 'Gắn tên miền riêng / host khác (hướng dẫn đầy đủ)'), h('pre', { 'data-testid': 'lp-guide' }, L.DEPLOY_GUIDE.replace(/\{slug\}/g, cfg.slug))),
 _o1t('Địa chỉ sau khi đưa lên', ownUrl, 'lp-own-url'),
 appT ? h('h3', null, 'Xuất bản nhanh (máy chủ Google của anh/chị)') : null,
@@ -805,48 +805,48 @@ if (L.isMainTemplate(cfg.template)) { cfg.s.usps = fresh.s.usps; cfg.on.location
 else if (!cfg.samples.includes('location')) cfg.samples = [...cfg.samples, 'location'];
 _ov();
 }
-_o3b(); _ou();
+_o3c(); _ou();
 });
 const _o2d = (_o1o) => h('div', { class: 'lb-two' }, _o11(L.PIXEL_NAMES[_o1o], `pixels.${_o1o}.on`, 'lp-px-' + _o1o), _o10('Mã ID', `pixels.${_o1o}.id`, null, { max: 40, ph: _o1o === 'fb' ? '123456789012345' : _o1o === 'tiktok' ? 'C1ABCD2EFGH3IJ' : 'G-XXXXXXX' }));
-const _o3c = K.select([...L.MAIN_TEMPLATE_IDS, ...L.BASIC_TEMPLATE_IDS].map((id) => [id, L.TEMPLATES[id].icon + ' ' + L.TEMPLATES[id].title + (L.isMainTemplate(id) && LG.fitsGoals(id, cfg.goals) ? ' ⭐' : '')]), cfg.template, { 'data-testid': 'lp-tpl-switch' });
-_o3c.addEventListener('change', () => { cfg = L.switchTemplate(cfg, _o3c.value); _ov(); _o3b(); });
+const _o3d = K.select([...L.MAIN_TEMPLATE_IDS, ...L.BASIC_TEMPLATE_IDS].map((id) => [id, L.TEMPLATES[id].icon + ' ' + L.TEMPLATES[id].title + (L.isMainTemplate(id) && LG.fitsGoals(id, cfg.goals) ? ' ⭐' : '')]), cfg.template, { 'data-testid': 'lp-tpl-switch' });
+_o3d.addEventListener('change', () => { cfg = L.switchTemplate(cfg, _o3d.value); _ov(); _o3c(); });
 const _o1a = h('div', { class: 'lb-col', role: 'group', 'aria-label': 'Mục tiêu trang' });
 const _os = () => _o1a.replaceChildren(...LG.GOALS.map((_o17) => {
 const cb = h('input', { type: 'checkbox', checked: cfg.goals.includes(_o17), 'data-testid': 'lp-ed-goal-' + _o17 });
 cb.addEventListener('change', () => {
-const next = cb.checked ? [...cfg.goals, _o17] : cfg.goals.filter((_o3j) => _o3j !== _o17);
+const next = cb.checked ? [...cfg.goals, _o17] : cfg.goals.filter((_o3k) => _o3k !== _o17);
 if (!next.length) { cb.checked = true; K.toast('Trang cần ít nhất 1 mục tiêu', 'warn'); return; }
-cfg = L.applyGoals(cfg, next); _ov(); _ot(); _o3b();
+cfg = L.applyGoals(cfg, next); _ov(); _ot(); _o3c();
 });
 return h('label', { class: 'lb-sw' }, cb, h('span', null, LG.GOAL_INFO[_o17].icon + ' ' + LG.GOAL_INFO[_o17].title));
 }));
 _os();
 const infoCb = h('input', { type: 'checkbox', checked: !!cfg.infoOnly, 'data-testid': 'lp-ed-info' });
-infoCb.addEventListener('change', () => { cfg.infoOnly = infoCb.checked; _ov(); _o3b(); });
+infoCb.addEventListener('change', () => { cfg.infoOnly = infoCb.checked; _ov(); _o3c(); });
 const _o6 = K.button('Thêm dự án bằng AI', () => _o26(async (pid) => { _o2h.replaceChildren(...projOpts()); _o2h.value = pid; _o2h.dispatchEvent(new Event('change')); }), { icon: 'sparkle', small: true, testid: 'lp-ed-ai-add' });
 const _o1v = h('div', { class: 'lb-col' });
 const listGroup = group('🔑 Rổ hàng (Đang bán / Cho thuê)', [_o1v], { testid: 'lp-g-list' });
 function _ot() {
 listGroup.hidden = !cfg.goals.includes('thu_cap');
 const state = h('p', { class: 'lb-muted', 'data-testid': 'lp-list-state' });
-const _o3h = () => { const _o1l = LG.listingItems(cfg, inventory); const _ob = _o1l.filter((_o3j) => _o3j.loai === 'ban').length; state.textContent = _o1l.length ? `${_o1l.length} căn trên trang (${_ob} đang bán · ${_o1l.length - _ob} cho thuê).` : 'Chưa có căn nào – trang hiện ô nhận nhu cầu.'; };
+const _o3i = () => { const _o1l = LG.listingItems(cfg, inventory); const _ob = _o1l.filter((_o3k) => _o3k.loai === 'ban').length; state.textContent = _o1l.length ? `${_o1l.length} căn trên trang (${_ob} đang bán · ${_o1l.length - _ob} cho thuê).` : 'Chưa có căn nào – trang hiện ô nhận nhu cầu.'; };
 const inv = h('input', { type: 'checkbox', checked: cfg.useInventory !== false, disabled: !inventory.length, 'data-testid': 'lp-list-inv' });
-inv.addEventListener('change', () => { cfg.useInventory = inv.checked; _o3b(); _o3h(); });
+inv.addEventListener('change', () => { cfg.useInventory = inv.checked; _o3c(); _o3i(); });
 const ta = h('textarea', { class: 'lb-list-ta', rows: 6, 'data-testid': 'lp-list-paste', placeholder: LG.LIST_HEAD.join('\t') + '\nBán\tDự án A\tA1.1205\tA1\t12\t2PN\t65\tĐông Nam\t3,2 tỷ\tCơ bản\tCăn góc' });
 ta.value = LG.listingsText(cfg.listings);
 _o1v.replaceChildren(
 h('label', { class: 'lb-sw' }, inv, h('span', null, inventory.length ? `Lấy ${inventory.length} căn đang chào từ Giỏ hàng thứ cấp` : 'Giỏ hàng thứ cấp chưa có căn đang chào')),
 h('label', { class: 'lb-f' }, h('span', null, 'Dán thêm từ Excel / Google Sheet – mỗi dòng 1 căn'), ta,
 h('small', null, 'Cột: ' + LG.LIST_HEAD.join(' | ') + '. Mã căn tự che 2 ký tự cuối trên trang.')),
-h('div', { class: 'lb-row' }, K.button('Cập nhật rổ hàng', () => { cfg.listings = LG.parseListings(ta.value); ta.value = LG.listingsText(cfg.listings); _o3b(); _o3h(); K.toast('Đã cập nhật rổ hàng: ' + cfg.listings.length + ' căn dán', 'ok'); }, { kind: 'primary', icon: 'refresh', testid: 'lp-list-apply' })),
+h('div', { class: 'lb-row' }, K.button('Cập nhật rổ hàng', () => { cfg.listings = LG.parseListings(ta.value); ta.value = LG.listingsText(cfg.listings); _o3c(); _o3i(); K.toast('Đã cập nhật rổ hàng: ' + cfg.listings.length + ' căn dán', 'ok'); }, { kind: 'primary', icon: 'refresh', testid: 'lp-list-apply' })),
 state);
-_o3h();
+_o3i();
 }
 _ot();
 const T = L.TEMPLATES[cfg.template];
 const nameIn = _o10('Tên trang (chỉ trong app)', 'name', null, { max: 80 });
 const ed = h('div', { class: 'lb-ed lb-hide' },
-group('🧩 Mẫu, mục tiêu & dự án', [h('label', { class: 'lb-f' }, h('span', null, 'Mẫu'), _o3c), h('div', { class: 'lb-f' }, h('span', null, 'Mục tiêu trang'), _o1a), nameIn,
+group('🧩 Mẫu, mục tiêu & dự án', [h('label', { class: 'lb-f' }, h('span', null, 'Mẫu'), _o3d), h('div', { class: 'lb-f' }, h('span', null, 'Mục tiêu trang'), _o1a), nameIn,
 h('label', { class: 'lb-f' }, h('span', null, 'Dự án trong Thông tin dự án'), _o2h), h('div', { class: 'lb-row' }, _o6),
 h('label', { class: 'lb-sw lb-info' }, infoCb, h('span', null, h('b', null, 'Chỉ giới thiệu'), ' – ẩn giá, chính sách, tính vay; khách chỉ để lại số điện thoại'))], { open: true, testid: 'lp-g-base' }),
 group('🎨 Màu & chữ', [_o10('Tên thương hiệu (thanh trên cùng)', 'brand.name', null, { max: 60 }), h('div', { class: 'lb-two' }, _oz('Màu chính', 'brand.c1'), _oz('Màu nhấn', 'brand.c2')),
@@ -864,13 +864,13 @@ group('📈 Đo lường quảng cáo (tắt sẵn)', [h('p', { class: 'lb-muted
 group('🚀 Xuất bản', [_o2l], { testid: 'lp-g-publish' }));
 const tabs = h('div', { class: 'lb-tabs', role: 'tablist' });
 const split = h('div', { class: 'lb-split' }, ed, _o2n);
-let _o39 = 'edit';
+let _o3a = 'edit';
 const _ow = () => {
 tabs.replaceChildren(
-h('button', { type: 'button', role: 'tab', class: _o39 === 'edit' ? 'on' : '', 'aria-selected': String(_o39 === 'edit'), 'data-testid': 'lp-tab-edit', onclick: () => { _o39 = 'edit'; _ow(); } }, '✏️ Sửa'),
-h('button', { type: 'button', role: 'tab', class: _o39 === 'view' ? 'on' : '', 'aria-selected': String(_o39 === 'view'), 'data-testid': 'lp-tab-view', onclick: () => { _o39 = 'view'; _ow(); _o2a(); } }, '👁️ Xem trước'));
-ed.style.display = _o39 === 'edit' ? 'flex' : 'none';
-_o2n.style.display = _o39 === 'view' ? 'flex' : 'none';
+h('button', { type: 'button', role: 'tab', class: _o3a === 'edit' ? 'on' : '', 'aria-selected': String(_o3a === 'edit'), 'data-testid': 'lp-tab-edit', onclick: () => { _o3a = 'edit'; _ow(); } }, '✏️ Sửa'),
+h('button', { type: 'button', role: 'tab', class: _o3a === 'view' ? 'on' : '', 'aria-selected': String(_o3a === 'view'), 'data-testid': 'lp-tab-view', onclick: () => { _o3a = 'view'; _ow(); _o2a(); } }, '👁️ Xem trước'));
+ed.style.display = _o3a === 'edit' ? 'flex' : 'none';
+_o2n.style.display = _o3a === 'view' ? 'flex' : 'none';
 };
 _o2w.replaceChildren(
 h('div', { class: 'lb-row lb-sp' }, K.button('← Danh sách trang', async () => { clearTimeout(_o2z); await _o2y(cfg); if (_o2v) _o2v.disconnect(); _o1w(); }, { kind: 'ghost', testid: 'lp-back' }),

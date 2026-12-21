@@ -25,10 +25,10 @@ sinhkhi: { vi: 'Sinh khí', good: true, rank: 1, note: 'Tốt nhất: tài lộc
 thieny: { vi: 'Thiên y', good: true, rank: 2, note: 'Sức khoẻ, quý nhân' },
 diennien: { vi: 'Diên niên', good: true, rank: 3, note: 'Hoà thuận, bền vững các mối quan hệ' },
 phucvi: { vi: 'Phục vị', good: true, rank: 4, note: 'Bình yên, vững vàng' },
-hoahai: { vi: 'Hoạ hại', good: false, rank: 5, note: 'Thị phi, trắc trở nhỏ' },
-lucsat: { vi: 'Lục sát', good: false, rank: 6, note: 'Bất hoà, kiện tụng' },
-nguquy: { vi: 'Ngũ quỷ', good: false, rank: 7, note: 'Mất mát, tranh chấp' },
-tuyetmenh: { vi: 'Tuyệt mệnh', good: false, rank: 8, note: 'Xấu nhất' },
+hoahai: { vi: 'Hoạ hại', good: false, rank: 5, note: 'Hợp làm kho, WC, cầu thang' },
+lucsat: { vi: 'Lục sát', good: false, rank: 6, note: 'Hợp làm kho, phòng giặt' },
+nguquy: { vi: 'Ngũ quỷ', good: false, rank: 7, note: 'Không đặt bếp, giường' },
+tuyetmenh: { vi: 'Tuyệt mệnh', good: false, rank: 8, note: 'Không đặt giường, bàn thờ' },
 };
 export const STAR_ORDER = ['sinhkhi', 'thieny', 'diennien', 'phucvi', 'hoahai', 'lucsat', 'nguquy', 'tuyetmenh'];
 export const TABLE = {
@@ -94,7 +94,7 @@ const verdict = sameGroup && _o3 ? 'hop' : (_o3 || sameGroup) ? 'tamduoc' : 'kho
 const text = {
 hop: `Hướng ${_o4.facingVi} (${ref}) là hướng ${STARS[star].vi} của người mệnh ${_o9.gua}; nhà ${_o4.groupVi} cùng nhóm ${_o9.groupVi} – hợp (tham khảo).`,
 tamduoc: `Hướng ${_o4.facingVi} (${ref}) ứng sao ${STARS[star].vi} với mệnh ${_o9.gua}; ${sameGroup ? 'cùng' : 'khác'} nhóm – tạm được, có thể bổ cứu bằng bố trí.`,
-khonghop: `Hướng ${_o4.facingVi} (${ref}) ứng sao ${STARS[star].vi} – chưa hợp mệnh ${_o9.gua} (${_o9.groupVi}).`,
+khonghop: `Hướng ${_o4.facingVi} (${ref}) chưa trùng hướng tốt của mệnh ${_o9.gua} (${_o9.groupVi}) – bố trí bên trong theo hướng tốt là ở an tâm (xem Luận giải hướng nhà, tham khảo).`,
 }[verdict];
 return { person: _o9, house: _o4, star, starVi: STARS[star].vi, sameGroup, verdict, text, tips: tipsFor(_o9), ref };
 }

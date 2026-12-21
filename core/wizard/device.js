@@ -1,4 +1,4 @@
-import { platformOf } from '../a2hs.1403f674ce.js';
+import { platformOf } from '../a2hs.bb30b428ca.js';
 export function installDevice(nav = typeof navigator !== 'undefined' ? navigator : {}) {
 const _o1 = nav || {};
 const _o2 = platformOf(_o1);

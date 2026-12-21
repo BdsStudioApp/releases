@@ -1,20 +1,20 @@
 {
-  "version": "1.1.16",
-  "build_id": "f5612858eb7b0dca",
-  "gas_build_id": "5c0e4749dac72b98",
+  "version": "1.1.47",
+  "build_id": "cccefbe36e9315b6",
+  "gas_build_id": "8b31c7eb866d8b13",
   "boot_version": 2,
-  "core_build_id": "d29b07e0cc710342",
+  "core_build_id": "65957615c1658799",
   "core_requires_boot": 1,
   "parts": {
-    "web": "1.1.16",
+    "web": "1.1.47",
     "gas": "1.1.0",
     "engine": "1.0.6"
   },
   "files": [
     {
       "path": "downloads/TatCa.gs",
-      "sha256": "543c74f330c9218f09e344188a5e84aae49865495887e0b7d2486341cf1c731a",
-      "size": 900669
+      "sha256": "100678a6f5c05e3e8f14e3fd1e4fa78e169392911037f73a5b89eb2d4e32ee5a",
+      "size": 951386
     },
     {
       "path": "downloads/appsscript.json",
@@ -23,8 +23,8 @@
     },
     {
       "path": "version.json",
-      "sha256": "2cbff777f047fc2ab22c2ec774fec14e0ec05469cd9d1832fe6d0aba32d52519",
-      "size": 86185
+      "sha256": "c790f7795ae4be20ffc252c018d1557f9ddb343dc752f2789ea367c1e9af3f45",
+      "size": 104198
     },
     {
       "path": "downloads/CaiDat.gs",
@@ -38,8 +38,8 @@
     },
     {
       "path": "downloads/ServerCore.js",
-      "sha256": "d29b07e0cc710342cb5ddb93cdc1c5c4ec9954bc8ce9f37ebd8b20fd2ed7f4ff",
-      "size": 845450
+      "sha256": "65957615c1658799db4267ef84963f15ddb8ca50e07e4e12ad12a9764df8aa12",
+      "size": 896167
     }
   ],
   "channel": "sale",

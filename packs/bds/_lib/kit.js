@@ -1,5 +1,5 @@
 import * as crm from './crm.js';
-import * as AC from '../../../core/ai_cost.e55e3f489e.js';
+import * as AC from '../../../core/ai_cost.1a862e75d5.js';
 import { mergeProjects } from './sales.js';
 const _o2 = new WeakMap();
 const _o3 = new WeakSet();
@@ -218,14 +218,14 @@ if (_on instanceof Node) _on.remove(); else _ou.closest('[role=dialog],.sheet,.u
 };
 return { el: _ou, close };
 },
-modal({ title, body, testid, wide }) {
+modal({ title, body, testid, wide, onClose }) {
 const _ou = h('div', { class: 'bds-modal-body', 'data-testid': testid }, body);
 let _on = null;
-try { if (ui.modal) _on = ui.modal({ title, body: _ou, actions: [], wide }); } catch { _on = null; }
+try { if (ui.modal) _on = ui.modal({ title, body: _ou, actions: [], wide, onClose }); } catch { _on = null; }
 if (_on === null || _on === undefined) {
 const _ok = h('div', { class: 'bds-overlay bds-center' },
 h('div', { class: 'bds-modal' + (wide ? ' bds-modal-wide' : ''), role: 'dialog', 'aria-label': title },
-h('div', { class: 'bds-sheet-h' }, h('h2', null, title), h('button', { type: 'button', class: 'bds-x', 'aria-label': 'Đóng', onclick: () => _ok.remove() }, '✕')), _ou));
+h('div', { class: 'bds-sheet-h' }, h('h2', null, title), h('button', { type: 'button', class: 'bds-x', 'aria-label': 'Đóng', onclick: () => { _ok.remove(); try { onClose && onClose(); } catch { } } }, '✕')), _ou));
 document.body.appendChild(_ok);
 return { el: _ou, close: () => _ok.remove() };
 }
@@ -239,9 +239,9 @@ if (_on instanceof Node) _on.remove(); else _ou.closest('[role=dialog],dialog,.m
 },
 confirm({ title, text, ok = 'Đồng ý', kind = 'primary', testid }) {
 return new Promise(res => {
-let _oi;
-const _o9 = _ot => { _oi.close(); res(_ot); };
-_oi = _o1.modal({ title, testid, body: [h('p', null, text), h('div', { class: 'bds-row bds-end' },
+let _oi, settled = false;
+const _o9 = _ot => { if (settled) return; settled = true; _oi.close(); res(_ot); };
+_oi = _o1.modal({ title, testid, onClose: () => { if (!settled) { settled = true; res(false); } }, body: [h('p', null, text), h('div', { class: 'bds-row bds-end' },
 _o1.button('Huỷ', () => _o9(false), { icon: 'close' }), _o1.button(ok, () => _o9(true), { kind, icon: 'check', testid: (testid || 'confirm') + '-ok' }))] });
 });
 },

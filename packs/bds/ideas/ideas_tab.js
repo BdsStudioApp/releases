@@ -213,7 +213,7 @@ _ox.appendChild(h('div', { class: 'ix-chips', 'data-testid': 'follow-chips' },
 c.topics.length ? c.topics.map(t => h('span', { class: 'ix-chip', 'data-testid': 'follow-chip' }, h('span', null, t),
 h('button', { type: 'button', 'aria-label': 'Bỏ theo dõi ' + t, onclick: async () => { await _o1v({ topics: c.topics.filter(x => x !== t) }); _o1q(await _oy()); } }, '✕')))
 : h('span', { class: 'bds-muted' }, 'Chưa theo dõi chủ đề nào.')));
-_ox.appendChild(h('div', { class: 'ix-inline' }, followIn, K.button('Theo dõi', addFollow, { kind: 'primary', testid: 'follow-add' })));
+_ox.appendChild(h('div', { class: 'ix-inline' }, followIn, K.button('Theo dõi', addFollow, { kind: 'primary', icon: 'eye', testid: 'follow-add' })));
 const custom = h('textarea', { rows: 3, 'aria-label': 'Nguồn RSS thêm', placeholder: 'Mỗi dòng một link RSS (để trống = dùng danh sách mặc định)', 'data-testid': 'follow-feeds' }, c.feeds.join('\n'));
 _ox.appendChild(h('details', { class: 'ix-feeds' }, h('summary', null, `Nguồn tin (${I.feedsFrom({ feeds: c.feeds }).length})`),
 h('ul', null, I.DEFAULT_FEEDS.map(f => h('li', null, f.name + (f.verify ? ' (cần kiểm link)' : '')))),
@@ -422,7 +422,7 @@ body: h('div', null, h('p', { class: 'ix-lead' }, '10 ý tưởng điểm cao nh
 K.card({ title: 'Danh sách ý tưởng', actions: _ow, body: _o19 }),
 K.card({ title: 'Theo dõi chủ đề', testid: 'idea-follow', body: h('div', null,
 h('p', { class: 'ix-lead' }, 'Đánh dấu chủ đề – tin mới từ báo uy tín khớp chủ đề sẽ tự vào hộp ý tưởng.'), _ox) }),
-K.card({ title: 'Lịch đăng 14 ngày', actions: K.button('Tự xếp lịch', autoSchedule, { testid: 'idea-autoplan' }), body: h('div', null,
+K.card({ title: 'Lịch đăng 14 ngày', actions: K.button('Tự xếp lịch', autoSchedule, { icon: 'clock', testid: 'idea-autoplan' }), body: h('div', null,
 h('p', { class: 'bds-muted' }, `${(() => { const _oh = V.channelFrom(ctx.config, ctx.settings); return _oh ? 'Kênh "' + _oh + '". ' : ''; })()}App không tự đăng – anh/chị tự đăng tay. ${V.AI_LABEL_REMINDER}`), _of) }),
 ));
 const _ot = await _oy();

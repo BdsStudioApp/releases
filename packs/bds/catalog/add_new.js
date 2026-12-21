@@ -1,3 +1,4 @@
+import { relabelAi, frameOf } from '../_lib/ai_label.js';
 import { h, kids } from '../_lib/kit.js';
 import * as S from '../_lib/sales.js';
 import * as G from '../g1_lib/logic.js';
@@ -197,6 +198,7 @@ const run = K.button(st.res ? 'Tìm lại' : 'Tìm (Gemini + Google)', () => _o1
 run.appendChild(aiPaidBadge(K));
 run.disabled = !(_o15 && e && e.enabled && !_or(e) && !st.busy);
 acts.replaceChildren(run, manual('crn-manual'));
+relabelAi(frameOf(acts), st.est);
 }
 async function estimate() {
 if (!_o15) { _ox(); return; }

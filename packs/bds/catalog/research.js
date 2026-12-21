@@ -1,4 +1,5 @@
 import { h } from '../_lib/kit.js';
+import { relabelAi, relabelText, frameOf } from '../_lib/ai_label.js';
 import * as S from '../_lib/sales.js';
 import * as G from '../g1_lib/logic.js';
 import * as U from '../g1_lib/ui.js';
@@ -110,6 +111,7 @@ run.disabled = !(o.staff && e && e.enabled && !st.busy);
 const _o3 = K.button('Làm qua chat Gemini/Claude', handoff, { testid: t('handoff'), aiBadge: 'handoff', icon: 'external' });
 _o3.disabled = !o.staff;
 o.acts.replaceChildren(run, _o3);
+relabelAi(frameOf(o.estBox), st.est);
 }
 async function estimate() {
 st.est = null; st.estErr = '';
@@ -127,7 +129,7 @@ render();
 async function runIt() {
 if (st.busy || !o.staff) return;
 st.busy = true; render();
-o.res.replaceChildren(h('div', { class: 'sl-box sl-muted', 'data-testid': t('busy') }, o.busyText || 'Gemini đang tìm trên Google…'));
+o.res.replaceChildren(h('div', { class: 'sl-box sl-muted', 'data-testid': t('busy') }, relabelText(o.busyText || 'Gemini đang tìm trên Google…', st.est)));
 const asked = o.snapshot ? o.snapshot() : undefined;
 try {
 if (o.onStart) { try { o.onStart(asked); } catch { } }
@@ -188,6 +190,7 @@ const _oo = staff && e && e.enabled && !st.busy;
 const run = K.button(st.result ? 'Tìm lại' : 'Chạy tìm (Gemini + Google)', runIt, { kind: 'primary', testid: 'crs-run', ai: 'catalog_research', icon: st.result ? 'refresh' : 'sparkle' });
 run.disabled = !_oo;
 acts.replaceChildren(run, K.button('Làm qua chat Gemini/Claude', handoff, { testid: 'crs-handoff', aiBadge: 'handoff', icon: 'external' }));
+relabelAi(frameOf(estBox), st.est);
 }
 async function estimate() {
 try {
@@ -201,7 +204,7 @@ const _oe = () => { st.result = null; res.replaceChildren(noWebBox('crs-noweb', 
 async function runIt() {
 if (st.busy || !staff) return;
 st.busy = true; _ol();
-res.replaceChildren(h('div', { class: 'sl-box sl-muted', 'data-testid': 'crs-busy' }, 'Gemini đang tìm trên Google…'));
+res.replaceChildren(h('div', { class: 'sl-box sl-muted', 'data-testid': 'crs-busy' }, relabelText('Gemini đang tìm trên Google…', st.est)));
 try {
 const _oj = await K.api(ACTION, { prompt: prompt(), project_id: p.id, grounding: true });
 const g = { sources: _oj.sources || [], segments: _oj.segments || [] };

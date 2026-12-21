@@ -53,9 +53,9 @@ x: _ow(Number(_ov.x) || 0), y: _ow(Number(_ov.y) || 0), w: _ow(Math.max(0.5, Mat
 }
 export function bounds(rooms) {
 if (!rooms.length) return { x: 0, y: 0, w: 0, d: 0 };
-const _o10 = Math.min(...rooms.map((_ov) => _ov.x)), y0 = Math.min(...rooms.map((_ov) => _ov.y));
+const _o11 = Math.min(...rooms.map((_ov) => _ov.x)), y0 = Math.min(...rooms.map((_ov) => _ov.y));
 const x1 = Math.max(...rooms.map((_ov) => _ov.x + _ov.w)), y1 = Math.max(...rooms.map((_ov) => _ov.y + _ov.d));
-return { x: _o10, y: y0, w: x1 - _o10, d: y1 - y0 };
+return { x: _o11, y: y0, w: x1 - _o11, d: y1 - y0 };
 }
 export function areas(rooms) {
 const indoor = rooms.filter((_ov) => !(KINDS[_ov.kind] || {}).outdoor).reduce((t, _ov) => t + _ov.w * _ov.d, 0);
@@ -80,8 +80,8 @@ return [
 ];
 }
 export function autoLinks(rooms) {
-const _oy = _oz(rooms);
-const _o1 = (a, b) => _oy.some((_or) => _or.rooms.includes(a) && _or.rooms.includes(b));
+const _oz = _o10(rooms);
+const _o1 = (a, b) => _oz.some((_or) => _or.rooms.includes(a) && _or.rooms.includes(b));
 const _op = [];
 const _of = rooms.filter((_ov) => (KINDS[_ov.kind] || {}).hub);
 for (const _ov of rooms) {
@@ -93,7 +93,7 @@ if (hub) _op.push([_ov.id, hub.id]);
 return _o7(_op);
 }
 const _o7 = (links) => { const s = new Set(); return links.filter(([a, b]) => { const _oj = [a, b].sort().join('|'); if (s.has(_oj)) return false; s.add(_oj); return true; }); };
-function _oz(rooms) {
+function _o10(rooms) {
 const _ol = new Map();
 for (const _ov of rooms) for (const e of _o8(_ov)) {
 const _oj = e.o + _ok(e.c);
@@ -120,7 +120,7 @@ export function buildWalls(plan) {
 const rooms = plan.rooms;
 const byId = Object.fromEntries(rooms.map((_ov) => [_ov.id, _ov]));
 const links = _o7((plan.links && plan.links.length ? plan.links : autoLinks(rooms)).filter(([a, b]) => byId[a] && byId[b]));
-const _os = _oz(rooms);
+const _os = _o10(rooms);
 const doors = [];
 const _o6 = new Map();
 const outdoor = (id) => !!(KINDS[(byId[id] || {}).kind] || {}).outdoor;
@@ -151,13 +151,13 @@ for (const _or of _os) {
 const _oh = _or.rooms.length === 1 && outdoor(_or.rooms[0]);
 const _oc = (_o6.get(_or) || []).sort((x, y) => x.from - y.from);
 let s = _or.a;
-for (const _ob of _oc) { if (_ob.from - s > 0.01) walls.push(seg(_or, s, _ob.from, _oh)); s = _ob.to; }
-if (_or.b - s > 0.01) walls.push(seg(_or, s, _or.b, _oh));
+for (const _ob of _oc) { if (_ob.from - s > 0.01) walls.push(_oy(_or, s, _ob.from, _oh)); s = _ob.to; }
+if (_or.b - s > 0.01) walls.push(_oy(_or, s, _or.b, _oh));
 }
 return { walls, doors, links };
 }
 const pointOn = (_or, t) => (_or.o === 'h' ? { x: _ow(t), y: _or.c } : { x: _or.c, y: _ow(t) });
-const seg = (_or, a, b, rail) => (_or.o === 'h'
+const _oy = (_or, a, b, rail) => (_or.o === 'h'
 ? { x1: _ow(a), y1: _or.c, x2: _ow(b), y2: _or.c, h: rail ? RAIL_H : WALL_H, kind: rail ? 'rail' : 'wall' }
 : { x1: _or.c, y1: _ow(a), x2: _or.c, y2: _ow(b), h: rail ? RAIL_H : WALL_H, kind: rail ? 'rail' : 'wall' });
 export function furniture(room) {

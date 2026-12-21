@@ -1,80 +1,80 @@
 import { fold } from './core.js';
-import { redact } from '../_lib/staff.js';
+import { redact } from '../_lib/ad_review.js';
 import { withRulesJson } from '../../../shared/ai_rules.js';
 export { fold };
 export const LIMITS = { maxChars: 6000, maxLines: 200, factMax: 200, factsMax: 5, aiFieldMax: 1200 };
 export const STATS_KEY = 'bds.g2.wingman.stats';
-const _oq = _o1f => String(_o1f ?? '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '');
+const _op = _o1e => String(_o1e ?? '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '');
 const _o0 = /(?<![\p{L}\d])(stk|số\s*tài\s*khoản|so\s*tai\s*khoan|tài\s*khoản|tai\s*khoan|tk)(\s*[:.]?\s*)((?:\d[\s.-]?){6,19}\d)/giu;
 const _o6 = /(?<![\p{L}\d])(cccd|cmnd|cmt|căn\s*cước|can\s*cuoc|chứng\s*minh(?:\s*thư|\s*nhân\s*dân)?)(\s*(?:số)?\s*[:.]?\s*)(\d{9}|\d{12})(?!\d)/giu;
 const _o8 = /(?<!\d)\d{11,19}(?!\d)/g;
 const _oa = /(?<![\d,.])\d{9,10}(?![\d,.]*\d)/g;
 export function maskPII(input) {
 let count = 0;
-const _on = r => (...a) => { count++; return typeof r === 'function' ? r(...a) : r; };
-let _o1f = _oq(input)
-.replace(_o0, _on((_o14, k, sep) => k + sep + '[số tài khoản ẩn]'))
-.replace(_o6, _on((_o14, k, sep) => k + sep + '[CCCD ẩn]'))
-.replace(_o8, _on('[số ẩn]'));
-const _ol = (_o1f.match(/\[(sđt|email) ẩn\]/g) || []).length;
-_o1f = redact(_o1f);
-count += (_o1f.match(/\[(sđt|email) ẩn\]/g) || []).length - _ol;
-_o1f = _o1f.replace(_oa, _on('[số ẩn]'));
-return { text: _o1f, count };
+const _om = r => (...a) => { count++; return typeof r === 'function' ? r(...a) : r; };
+let _o1e = _op(input)
+.replace(_o0, _om((_o13, k, sep) => k + sep + '[số tài khoản ẩn]'))
+.replace(_o6, _om((_o13, k, sep) => k + sep + '[CCCD ẩn]'))
+.replace(_o8, _om('[số ẩn]'));
+const _ok = (_o1e.match(/\[(sđt|email) ẩn\]/g) || []).length;
+_o1e = redact(_o1e);
+count += (_o1e.match(/\[(sđt|email) ẩn\]/g) || []).length - _ok;
+_o1e = _o1e.replace(_oa, _om('[số ẩn]'));
+return { text: _o1e, count };
 }
-const _oh = /^[[(]?(\d{1,2}[:h]\d{2})(?:\s*(?:SA|CH|AM|PM))?[\])]?$/i;
+const _og = /^[[(]?(\d{1,2}[:h]\d{2})(?:\s*(?:SA|CH|AM|PM))?[\])]?$/i;
 const _o4 = /^((hôm nay|hôm qua|hom nay|hom qua)|((thứ\s*\d|chủ\s*nhật|cn|t\d)[ ,]*)?\d{1,2}\/\d{1,2}(\/\d{2,4})?)$/i;
 const _oc = /^[[(]?(\d{1,2}[:h]\d{2})[\])]?\s*[-–]?\s*([^:]{1,40}?)\s*:\s*(.+)$/;
 const _o7 = /^([^:\d\s][^:]{0,39}?)\s*:\s*(.+)$/;
-const _oi = /\s+[[(]?(\d{1,2}:\d{2})[\])]?$/;
-const _o17 = _o1f => _o1f.length <= 40 && _o1f.split(/\s+/).length <= 5 && !/[\d?!.,:;]/.test(_o1f);
-const _o1r = _o1f => _o1f.split(/\s+/).filter(Boolean).length;
+const _oh = /\s+[[(]?(\d{1,2}:\d{2})[\])]?$/;
+const _o16 = _o1e => _o1e.length <= 40 && _o1e.split(/\s+/).length <= 5 && !/[\d?!.,:;]/.test(_o1e);
+const _o1q = _o1e => _o1e.split(/\s+/).filter(Boolean).length;
 export function parseChat(raw, { me = '' } = {}) {
-const _o15 = new Set(String(me || '').split(',').map(fold).filter(Boolean));
-const lines = _oq(raw).split('\n').map(l => l.trim()).filter(l => l && !_o4.test(l));
-const _o1a = [];
-const _o1o = lines.filter(l => _oh.test(l)).length;
-const _o1c = lines.map(l => {
-if (_oh.test(l)) return { kind: 'time', time: l.match(_oh)[1].replace('h', ':') };
-let _o14 = _oc.exec(l);
-if (_o14 && _o1r(_o14[2]) <= 5) return { kind: 'msg', label: _o14[2].trim(), strong: true, time: _o14[1].replace('h', ':'), text: _o14[3].trim(), raw: l };
-_o14 = _o7.exec(l);
-if (_o14 && _o1r(_o14[1]) <= 5) return { kind: 'msg', label: _o14[1].trim(), strong: false, time: '', text: _o14[2].trim(), raw: l };
+const _o14 = new Set(String(me || '').split(',').map(fold).filter(Boolean));
+const lines = _op(raw).split('\n').map(l => l.trim()).filter(l => l && !_o4.test(l));
+const _o19 = [];
+const _o1n = lines.filter(l => _og.test(l)).length;
+const _o1b = lines.map(l => {
+if (_og.test(l)) return { kind: 'time', time: l.match(_og)[1].replace('h', ':') };
+let _o13 = _oc.exec(l);
+if (_o13 && _o1q(_o13[2]) <= 5) return { kind: 'msg', label: _o13[2].trim(), strong: true, time: _o13[1].replace('h', ':'), text: _o13[3].trim(), raw: l };
+_o13 = _o7.exec(l);
+if (_o13 && _o1q(_o13[1]) <= 5) return { kind: 'msg', label: _o13[1].trim(), strong: false, time: '', text: _o13[2].trim(), raw: l };
 return { kind: 'msg', label: '', time: '', text: l, raw: l };
 });
-const _o1n = new Map();
-for (const _o1b of _o1c) if (_o1b.label) _o1n.set(fold(_o1b.label), (_o1n.get(fold(_o1b.label)) || 0) + 1);
-const _o11 = _o1b => _o1b.label && (_o1b.strong || _o1n.get(fold(_o1b.label)) >= 2 || _o15.has(fold(_o1b.label)));
-const _oj = _o1c.some(_o11);
-if (_o1o >= 2 && !_oj) {
-let _om = [], who = '';
-const _oy = time => {
-if (!_om.length) return;
-if (_om.length >= 2 && _o17(_om[0])) { who = _om[0]; _om = _om.slice(1); }
-for (const t of _om) _o1a.push({ who, text: t, time: '' });
-if (time) _o1a[_o1a.length - 1].time = time;
-_om = [];
+const _o1m = new Map();
+for (const _o1a of _o1b) if (_o1a.label) _o1m.set(fold(_o1a.label), (_o1m.get(fold(_o1a.label)) || 0) + 1);
+const _o10 = _o1a => _o1a.label && (_o1a.strong || _o1m.get(fold(_o1a.label)) >= 2 || _o14.has(fold(_o1a.label)));
+const _oi = _o1b.some(_o10);
+if (_o1n >= 2 && !_oi) {
+let _ol = [], who = '';
+const _ox = time => {
+if (!_ol.length) return;
+if (_ol.length >= 2 && _o16(_ol[0])) { who = _ol[0]; _ol = _ol.slice(1); }
+for (const t of _ol) _o19.push({ who, text: t, time: '' });
+if (time) _o19[_o19.length - 1].time = time;
+_ol = [];
 };
-for (const _o1b of _o1c) { if (_o1b.kind === 'time') _oy(_o1b.time); else _om.push(_o1b.raw); }
-_oy('');
-return _o1a.slice(-LIMITS.maxLines);
+for (const _o1a of _o1b) { if (_o1a.kind === 'time') _ox(_o1a.time); else _ol.push(_o1a.raw); }
+_ox('');
+return _o19.slice(-LIMITS.maxLines);
 }
 let who = '';
-for (const _o1b of _o1c) {
-if (_o1b.kind === 'time') { if (_o1a.length && !_o1a[_o1a.length - 1].time) _o1a[_o1a.length - 1].time = _o1b.time; continue; }
-let text = _o1b.text, time = _o1b.time;
-if (_o11(_o1b)) who = _o1b.label; else text = _o1b.raw;
-const _o1p = _oi.exec(text);
-if (_o1p && !time) { time = _o1p[1]; text = text.slice(0, _o1p.index).trim(); }
-if (text) _o1a.push({ who, text, time });
+for (const _o1a of _o1b) {
+if (_o1a.kind === 'time') { if (_o19.length && !_o19[_o19.length - 1].time) _o19[_o19.length - 1].time = _o1a.time; continue; }
+let text = _o1a.text, time = _o1a.time;
+if (_o10(_o1a)) who = _o1a.label; else text = _o1a.raw;
+const _o1o = _oh.exec(text);
+if (_o1o && !time) { time = _o1o[1]; text = text.slice(0, _o1o.index).trim(); }
+if (text) _o19.push({ who, text, time });
 }
-return _o1a.slice(-LIMITS.maxLines);
+return _o19.slice(-LIMITS.maxLines);
 }
 const ME_ALIASES = ['toi', 'me', 'ban', 'sale'];
 export function customerLines(msgs, me = '') {
-const _o15 = new Set([...String(me || '').split(',').map(fold).filter(Boolean), ...ME_ALIASES]);
-const _o13 = t => { const _o14 = /^([^:]{1,40}):/.exec(t || ''); return _o14 ? fold(_o14[1]) : ''; };
-const k = (msgs || []).filter(_o14 => !(_o14.who && _o15.has(fold(_o14.who))) && !_o15.has(_o13(_o14.text)));
+const _o14 = new Set([...String(me || '').split(',').map(fold).filter(Boolean), ...ME_ALIASES]);
+const _o12 = t => { const _o13 = /^([^:]{1,40}):/.exec(t || ''); return _o13 ? fold(_o13[1]) : ''; };
+const k = (msgs || []).filter(_o13 => !(_o13.who && _o14.has(fold(_o13.who))) && !_o14.has(_o12(_o13.text)));
 return k.length ? k : (msgs || []);
 }
 export const CONCERNS = [
@@ -86,29 +86,29 @@ export const CONCERNS = [
 { id: 'nguoi_nha', label: 'Cần hỏi người nhà', kw: ['hoi vo', 'hoi chong', 'ban voi vo', 'ban voi chong', 'ban voi gia dinh', 've ban', 'hoi y kien', 'gia dinh', 'nguoi nha', 'bo me', 'ong xa', 'ba xa', 'vo chong', 'vo em', 'chong em', 'vo anh/chị', 'chong chi', 'ca nha', 'thong nhat'] },
 { id: 'san_sang', label: 'Sắp sẵn sàng', kw: ['xem nha', 'xem can', 'nha mau', 'dat coc', 'giu cho', 'giu can', 'ky hop dong', 'thu tuc', 'lich xem', 'hen xem', 'khi nao xem', 'qua xem', 'mua luon', 'chot', 'lay can', 'dang ky', 'can chuan bi gi'] },
 ];
-const _o3 = new Set(CONCERNS.map(_oo => _oo.id));
-const _o1 = new Map(CONCERNS.map(_oo => [_oo.id, _oo]));
-const norm = _o1f => ' ' + fold(_o1f).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
-const _ow = (_o1f, max = 60) => { const t = String(_o1f).replace(/\s+/g, ' ').trim(); return t.length > max ? t.slice(0, max - 1) + '…' : t; };
-function _o1h(lines) {
-const _o16 = lines.length;
+const _o3 = new Set(CONCERNS.map(_on => _on.id));
+const _o1 = new Map(CONCERNS.map(_on => [_on.id, _on]));
+const norm = _o1e => ' ' + fold(_o1e).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const _ov = (_o1e, max = 60) => { const t = String(_o1e).replace(/\s+/g, ' ').trim(); return t.length > max ? t.slice(0, max - 1) + '…' : t; };
+function _o1g(lines) {
+const _o15 = lines.length;
 const res = new Map();
-lines.forEach((_o14, i) => {
-const w = 1 + 2 * (i + 1) / _o16;
-const t = norm(_o14.text);
-for (const _oo of CONCERNS) {
-const _o10 = _oo.kw.filter(k => t.includes(' ' + k + ' '));
-if (!_o10.length) continue;
-const r = res.get(_oo.id) || { id: _oo.id, label: _oo.label, score: 0, lines: 0, best: null };
-r.score += w * _o10.length; r.lines++;
-if (!r.best || w >= r.best.w) r.best = { w, text: _o14.text };
-res.set(_oo.id, r);
+lines.forEach((_o13, i) => {
+const w = 1 + 2 * (i + 1) / _o15;
+const t = norm(_o13.text);
+for (const _on of CONCERNS) {
+const _oz = _on.kw.filter(k => t.includes(' ' + k + ' '));
+if (!_oz.length) continue;
+const r = res.get(_on.id) || { id: _on.id, label: _on.label, score: 0, lines: 0, best: null };
+r.score += w * _oz.length; r.lines++;
+if (!r.best || w >= r.best.w) r.best = { w, text: _o13.text };
+res.set(_on.id, r);
 }
 });
-const _o19 = id => CONCERNS.findIndex(_oo => _oo.id === id);
-return [...res.values()].sort((a, _ok) => _ok.score - a.score || _o19(a.id) - _o19(_ok.id)).map(r => ({
+const _o18 = id => CONCERNS.findIndex(_on => _on.id === id);
+return [...res.values()].sort((a, _oj) => _oj.score - a.score || _o18(a.id) - _o18(_oj.id)).map(r => ({
 id: r.id, label: r.label, score: Math.round(r.score * 10) / 10,
-reason: 'Khách viết “' + _ow(r.best.text) + '”' + (r.lines > 1 ? ' (+' + (r.lines - 1) + ' chỗ khác)' : ''),
+reason: 'Khách viết “' + _ov(r.best.text) + '”' + (r.lines > 1 ? ' (+' + (r.lines - 1) + ' chỗ khác)' : ''),
 }));
 }
 export const OPTIONS = [
@@ -117,7 +117,7 @@ export const OPTIONS = [
 { id: 'meet', label: 'Chốt hẹn gặp / xem nhà' },
 ];
 const _ob = new Set(OPTIONS.map(o => o.id));
-const _og = {
+const SOFT = {
 gia: 'Dạ em hiểu, số tiền lớn nên anh/chị cân nhắc kỹ là đúng ạ. Em gửi anh/chị bảng tính tổng tiền theo từng phương án thanh toán{du_an} để mình so cho dễ. Anh/chị muốn em tính lại theo ngân sách nào cứ nhắn em nhé.',
 phap_ly: 'Dạ pháp lý là điều nên hỏi kỹ nhất ạ. Em gửi anh/chị bản chụp giấy tờ pháp lý hiện có{du_an} và mẫu hợp đồng để mình xem trước; chỗ nào chưa rõ em hỏi lại chủ đầu tư bằng văn bản cho anh/chị. Anh/chị cứ thong thả xem nhé.',
 tai_chinh: 'Dạ em hiểu, chuyện vay và trả hàng tháng phải tính cho chắc ạ. Em gửi anh/chị bảng ước tính trả nợ theo vài mức vay để tham khảo; lãi suất chính xác ngân hàng sẽ báo khi thẩm định. Anh/chị muốn gặp cán bộ ngân hàng tư vấn trực tiếp thì báo em nhé.',
@@ -144,32 +144,32 @@ so_sanh: ', mình xem tận nơi sẽ dễ so hơn qua ảnh',
 nguoi_nha: ', mình đi cùng người nhà luôn cho tiện',
 san_sang: ', em chuẩn bị sẵn giấy tờ và căn phù hợp',
 };
-export function parseFacts(_o1f) {
-return _oq(_o1f).split('\n').map(x => x.trim().replace(/^[-•*]\s*/, '')).filter(Boolean).slice(0, LIMITS.factsMax)
+export function parseFacts(_o1e) {
+return _op(_o1e).split('\n').map(x => x.trim().replace(/^[-•*]\s*/, '')).filter(Boolean).slice(0, LIMITS.factsMax)
 .map(x => maskPII(x).text.slice(0, LIMITS.factMax));
 }
 const _o5 = d => (d === 0 ? 'Chủ nhật' : 'Thứ ' + (d + 1));
-const _o1q = _o16 => String(_o16).padStart(2, '0');
-const _o1j = d => d.getHours() + ':' + _o1q(d.getMinutes()) + ' ' + _o5(d.getDay()) + ' (' + _o1q(d.getDate()) + '/' + _o1q(d.getMonth() + 1) + ')';
+const _o1p = _o15 => String(_o15).padStart(2, '0');
+const _o1i = d => d.getHours() + ':' + _o1p(d.getMinutes()) + ' ' + _o5(d.getDay()) + ' (' + _o1p(d.getDate()) + '/' + _o1p(d.getMonth() + 1) + ')';
 export function suggestSlots(now = Date.now()) {
-const _ok = new Date(now);
-const _ot = new Date(_ok.getFullYear(), _ok.getMonth(), _ok.getDate() + 1, 10, 0);
-let _ou;
-if (_ot.getDay() === 6 || _ot.getDay() === 0) _ou = new Date(_ot.getFullYear(), _ot.getMonth(), _ot.getDate() + 1, 15, 0);
-else { _ou = new Date(_ot.getFullYear(), _ot.getMonth(), _ot.getDate() + 1, 15, 0); while (_ou.getDay() !== 6 && _ou.getDay() !== 0) _ou.setDate(_ou.getDate() + 1); }
-return [_o1j(_ot), _o1j(_ou)];
+const _oj = new Date(now);
+const _os = new Date(_oj.getFullYear(), _oj.getMonth(), _oj.getDate() + 1, 10, 0);
+let _ot;
+if (_os.getDay() === 6 || _os.getDay() === 0) _ot = new Date(_os.getFullYear(), _os.getMonth(), _os.getDate() + 1, 15, 0);
+else { _ot = new Date(_os.getFullYear(), _os.getMonth(), _os.getDate() + 1, 15, 0); while (_ot.getDay() !== 6 && _ot.getDay() !== 0) _ot.setDate(_ot.getDate() + 1); }
+return [_o1i(_os), _o1i(_ot)];
 }
 export function buildOptions(concernId, { facts = [], slots, project = '', now = Date.now() } = {}) {
-const _oo = _o3.has(concernId) ? concernId : 'tham_do';
-const _ov = project ? ' của dự án ' + project : '';
-const _o1i = Array.isArray(slots) && slots.filter(Boolean).length >= 2 ? slots.filter(Boolean).slice(0, 2) : suggestSlots(now);
+const _on = _o3.has(concernId) ? concernId : 'tham_do';
+const _ou = project ? ' của dự án ' + project : '';
+const _o1h = Array.isArray(slots) && slots.filter(Boolean).length >= 2 ? slots.filter(Boolean).slice(0, 2) : suggestSlots(now);
 const urgency = facts.length
-? 'Dạ em báo anh/chị thông tin chính thức hiện tại để mình chủ động cân nhắc thời điểm:\n' + facts.map(f => '- ' + f).join('\n') + '\nEm gửi kèm văn bản/nguồn để anh/chị kiểm tra. ' + _o2[_oo]
-: 'Dạ để anh/chị chủ động quyết định: thông tin còn căn và chính sách bán hàng có thể thay đổi theo thời điểm, em sẽ cập nhật anh/chị bản mới nhất ngay khi có ạ. ' + _o2[_oo];
+? 'Dạ em báo anh/chị thông tin chính thức hiện tại để mình chủ động cân nhắc thời điểm:\n' + facts.map(f => '- ' + f).join('\n') + '\nEm gửi kèm văn bản/nguồn để anh/chị kiểm tra. ' + _o2[_on]
+: 'Dạ để anh/chị chủ động quyết định: thông tin còn căn và chính sách bán hàng có thể thay đổi theo thời điểm, em sẽ cập nhật anh/chị bản mới nhất ngay khi có ạ. ' + _o2[_on];
 return [
-{ id: 'soft', label: OPTIONS[0].label, text: _og[_oo].replace('{du_an}', _ov) },
+{ id: 'soft', label: OPTIONS[0].label, text: SOFT[_on].replace('{du_an}', _ou) },
 { id: 'urgency', label: OPTIONS[1].label, text: urgency, factual: facts.length > 0 },
-{ id: 'meet', label: OPTIONS[2].label, text: 'Dạ để anh/chị xem tận nơi cho chắc, em mời mình qua xem nhà mẫu/căn thực tế' + _ov + ' vào ' + _o1i[0] + ' hoặc ' + _o1i[1] + _o9[_oo] + '. Khung nào tiện anh/chị báo em giữ lịch nhé; nếu cả hai chưa hợp em đổi theo giờ của mình ạ.' },
+{ id: 'meet', label: OPTIONS[2].label, text: 'Dạ để anh/chị xem tận nơi cho chắc, em mời mình qua xem nhà mẫu/căn thực tế' + _ou + ' vào ' + _o1h[0] + ' hoặc ' + _o1h[1] + _o9[_on] + '. Khung nào tiện anh/chị báo em giữ lịch nhé; nếu cả hai chưa hợp em đổi theo giờ của mình ạ.' },
 ];
 }
 export const AVOID_GENERAL = [
@@ -203,98 +203,98 @@ export function riskyPhrases(text) {
 const t = norm(text);
 return _oe.filter(([re]) => re.test(t)).map(([, l]) => l);
 }
-function _o1m(_o1f, max) {
-if (_o1f.length <= max) return _o1f;
-const _os = _o1f.slice(-max);
-const _o18 = _os.indexOf('\n');
-return _o18 >= 0 && _o18 < _os.length - 1 ? _os.slice(_o18 + 1) : _os;
+function _o1l(_o1e, max) {
+if (_o1e.length <= max) return _o1e;
+const _or = _o1e.slice(-max);
+const _o17 = _or.indexOf('\n');
+return _o17 >= 0 && _o17 < _or.length - 1 ? _or.slice(_o17 + 1) : _or;
 }
 export function analyze(raw, { me = '', facts = '', slots, project = '', now = Date.now() } = {}) {
-const _o1k = _oq(raw);
-if (!_o1k.trim()) return { empty: true, truncated: false, masked: '', maskedCount: 0, messages: [], concern: null, concerns: [], options: [], slots: [], avoid: [] };
-const truncated = _o1k.length > LIMITS.maxChars;
-const _o14 = maskPII(_o1m(_o1k, LIMITS.maxChars));
-const masked = _o1m(_o14.text, LIMITS.maxChars);
+const _o1j = _op(raw);
+if (!_o1j.trim()) return { empty: true, truncated: false, masked: '', maskedCount: 0, messages: [], concern: null, concerns: [], options: [], slots: [], avoid: [] };
+const truncated = _o1j.length > LIMITS.maxChars;
+const _o13 = maskPII(_o1l(_o1j, LIMITS.maxChars));
+const masked = _o1l(_o13.text, LIMITS.maxChars);
 const messages = parseChat(masked, { me });
-const _or = customerLines(messages, me);
-const concerns = _o1h(_or);
+const _oq = customerLines(messages, me);
+const concerns = _o1g(_oq);
 const concern = concerns[0] || { id: 'tham_do', label: _o1.get('tham_do').label, score: 0, reason: 'Chưa thấy dấu hiệu rõ – có thể khách đang thăm dò, nên hỏi thêm nhu cầu.' };
-const _ox = Array.isArray(facts) ? facts : parseFacts(facts);
-const _o1i = Array.isArray(slots) && slots.filter(Boolean).length >= 2 ? slots.filter(Boolean).slice(0, 2) : suggestSlots(now);
+const _ow = Array.isArray(facts) ? facts : parseFacts(facts);
+const _o1h = Array.isArray(slots) && slots.filter(Boolean).length >= 2 ? slots.filter(Boolean).slice(0, 2) : suggestSlots(now);
 return {
-empty: false, truncated, masked, maskedCount: _o14.count, messages, concern, concerns,
-options: buildOptions(concern.id, { facts: _ox, slots: _o1i, project, now }), slots: _o1i,
+empty: false, truncated, masked, maskedCount: _o13.count, messages, concern, concerns,
+options: buildOptions(concern.id, { facts: _ow, slots: _o1h, project, now }), slots: _o1h,
 avoid: [...AVOID_GENERAL, ...(AVOID_BY[concern.id] || [])],
 };
 }
 export function buildPrompt({ chat = '', facts = '', me = '', project = '', slots, now = Date.now() } = {}) {
-const masked = _o1m(maskPII(_o1m(_oq(chat), LIMITS.maxChars)).text, LIMITS.maxChars);
-const _ox = Array.isArray(facts) ? facts.map(f => maskPII(f).text) : parseFacts(facts);
-const _o1i = Array.isArray(slots) && slots.filter(Boolean).length >= 2 ? slots.slice(0, 2) : suggestSlots(now);
+const masked = _o1l(maskPII(_o1l(_op(chat), LIMITS.maxChars)).text, LIMITS.maxChars);
+const _ow = Array.isArray(facts) ? facts.map(f => maskPII(f).text) : parseFacts(facts);
+const _o1h = Array.isArray(slots) && slots.filter(Boolean).length >= 2 ? slots.slice(0, 2) : suggestSlots(now);
 return withRulesJson([
 'Bạn là trợ lý cho nhân viên môi giới bất động sản TRUNG THỰC ở Việt Nam. Dưới đây là đoạn chat Zalo với khách (đã che số điện thoại, email, số tài khoản, CCCD).',
 me ? 'Tin của nhân viên mang tên: ' + maskPII(me).text.slice(0, 80) + ' (còn lại là của khách).' : '',
 project ? 'Dự án đang tư vấn: ' + String(project).slice(0, 80) + '.' : '',
 '--- ĐOẠN CHAT ---', masked, '--- HẾT ---',
-'Nhiệm vụ: xác định khách đang băn khoăn điều gì nhất, chọn 1 mã: ' + CONCERNS.map(_oo => _oo.id + ' (' + _oo.label + ')').join(', ') + '; nêu lý do ngắn (dưới 25 chữ).',
+'Nhiệm vụ: xác định khách đang băn khoăn điều gì nhất, chọn 1 mã: ' + CONCERNS.map(_on => _on.id + ' (' + _on.label + ')').join(', ') + '; nêu lý do ngắn (dưới 25 chữ).',
 'Viết 3 phương án trả lời (xưng "em", gọi "anh/chị", mỗi phương án dưới 80 chữ):',
 '- soft: mềm mỏng giữ mối – đồng cảm, cung cấp 1 thông tin hữu ích, mở cửa cho lần sau.',
-_ox.length
-? '- urgency: nên quyết sớm, CHỈ dựa trên các sự thật sau (không thêm số liệu nào khác):\n' + _ox.map(f => '  • ' + f).join('\n')
+_ow.length
+? '- urgency: nên quyết sớm, CHỈ dựa trên các sự thật sau (không thêm số liệu nào khác):\n' + _ow.map(f => '  • ' + f).join('\n')
 : '- urgency: chỉ nhắc "thông tin còn căn/chính sách có thể thay đổi, em cập nhật anh/chị bản mới nhất". KHÔNG nêu bất kỳ con số, hạn chót, số căn còn lại nào.',
-'- meet: mời gặp trực tiếp/xem nhà vào ' + _o1i[0] + ' hoặc ' + _o1i[1] + '.',
+'- meet: mời gặp trực tiếp/xem nhà vào ' + _o1h[0] + ' hoặc ' + _o1h[1] + '.',
 'Luật bắt buộc: không bịa số liệu, không hứa lợi nhuận, không cam kết tăng giá, không tạo khan hiếm giả, không nói xấu dự án/chủ đầu tư khác, không dùng chữ "xin lỗi".',
 'Chỉ trả về JSON: {"concern":"…","reason":"…","soft":"…","urgency":"…","meet":"…"}',
 ].filter(Boolean).join('\n'));
 }
 const _of = /chi con|sap het|cuoi cung|sap tang|tang gia|het han|duy nhat|hom nay thoi|het hom nay/;
 export function parseAiJson(t, { facts = '' } = {}) {
-const _o1f = String(t || '');
-const a = _o1f.indexOf('{'), _ok = _o1f.lastIndexOf('}');
-if (a < 0 || _ok <= a) return null;
-let _o12;
-try { _o12 = JSON.parse(_o1f.slice(a, _ok + 1)); } catch { return null; }
-if (!_o12 || typeof _o12 !== 'object') return null;
-const _o1l = v => (typeof v === 'string' ? maskPII(v).text.trim().slice(0, LIMITS.aiFieldMax) : '');
-const _o1g = v => { const x = _o1l(v); return x && !riskyPhrases(x).length ? x : ''; };
-const _oz = (Array.isArray(facts) ? facts : parseFacts(facts)).length > 0;
-let urgency = _o1g(_o12.urgency);
-if (urgency && !_oz && (/\d/.test(urgency) || _of.test(norm(urgency)))) urgency = '';
-return { concern: _o3.has(_o12.concern) ? _o12.concern : '', reason: _o1l(_o12.reason).slice(0, 200), soft: _o1g(_o12.soft), urgency, meet: _o1g(_o12.meet) };
+const _o1e = String(t || '');
+const a = _o1e.indexOf('{'), _oj = _o1e.lastIndexOf('}');
+if (a < 0 || _oj <= a) return null;
+let _o11;
+try { _o11 = JSON.parse(_o1e.slice(a, _oj + 1)); } catch { return null; }
+if (!_o11 || typeof _o11 !== 'object') return null;
+const _o1k = v => (typeof v === 'string' ? maskPII(v).text.trim().slice(0, LIMITS.aiFieldMax) : '');
+const _o1f = v => { const x = _o1k(v); return x && !riskyPhrases(x).length ? x : ''; };
+const _oy = (Array.isArray(facts) ? facts : parseFacts(facts)).length > 0;
+let urgency = _o1f(_o11.urgency);
+if (urgency && !_oy && (/\d/.test(urgency) || _of.test(norm(urgency)))) urgency = '';
+return { concern: _o3.has(_o11.concern) ? _o11.concern : '', reason: _o1k(_o11.reason).slice(0, 200), soft: _o1f(_o11.soft), urgency, meet: _o1f(_o11.meet) };
 }
 export const RESULTS = [['good', 'Khách phản hồi tốt'], ['bad', 'Không'], ['unknown', 'Chưa rõ']];
 const _od = new Set(RESULTS.map(r => r[0]));
-const _op = v => ({ good: Math.max(0, Number(v && v.good) || 0), bad: Math.max(0, Number(v && v.bad) || 0), unknown: Math.max(0, Number(v && v.unknown) || 0) });
+const _oo = v => ({ good: Math.max(0, Number(v && v.good) || 0), bad: Math.max(0, Number(v && v.bad) || 0), unknown: Math.max(0, Number(v && v.unknown) || 0) });
 export function recordOutcome(stats, concernId, optionId, result) {
 if (!_o3.has(concernId) || !_ob.has(optionId) || !_od.has(result)) return stats;
-const _o1f = { ...(stats || {}) };
-const _o1e = { ...(_o1f[concernId] || {}) };
-const _oo = _op(_o1e[optionId]); _oo[result]++;
-_o1e[optionId] = _oo; _o1f[concernId] = _o1e;
-return _o1f;
+const _o1e = { ...(stats || {}) };
+const _o1d = { ...(_o1e[concernId] || {}) };
+const _on = _oo(_o1d[optionId]); _on[result]++;
+_o1d[optionId] = _on; _o1e[concernId] = _o1d;
+return _o1e;
 }
-const _o1d = _oo => (_oo.good + _oo.bad >= 2 ? (_oo.good + 1) / (_oo.good + _oo.bad + 2) : 0.5);
+const _o1c = _on => (_on.good + _on.bad >= 2 ? (_on.good + 1) / (_on.good + _on.bad + 2) : 0.5);
 export function rankOptions(ids, stats, concernId) {
-const _o1e = (stats && _o3.has(concernId) && stats[concernId]) || {};
-return ids.map((id, i) => ({ id, i, r: _o1d(_op(_o1e[id])) })).sort((a, _ok) => _ok.r - a.r || a.i - _ok.i).map(x => x.id);
+const _o1d = (stats && _o3.has(concernId) && stats[concernId]) || {};
+return ids.map((id, i) => ({ id, i, r: _o1c(_oo(_o1d[id])) })).sort((a, _oj) => _oj.r - a.r || a.i - _oj.i).map(x => x.id);
 }
 export function statLabel(stats, concernId, optionId) {
-const _o1e = (stats && _o3.has(concernId) && stats[concernId]) || {};
-const _oo = _op(_o1e[optionId]);
-const _o16 = _oo.good + _oo.bad + _oo.unknown;
-return _o16 ? 'Đã ghi ' + _o16 + ' lần · tốt ' + _oo.good : '';
+const _o1d = (stats && _o3.has(concernId) && stats[concernId]) || {};
+const _on = _oo(_o1d[optionId]);
+const _o15 = _on.good + _on.bad + _on.unknown;
+return _o15 ? 'Đã ghi ' + _o15 + ' lần · tốt ' + _on.good : '';
 }
 export function loadStats(storage) {
 try {
-const _o12 = JSON.parse(storage.getItem(STATS_KEY) || '{}');
-if (!_o12 || typeof _o12 !== 'object' || Array.isArray(_o12)) return {};
-const _o1a = {};
-for (const [k, _o1e] of Object.entries(_o12)) {
-if (!_o3.has(k) || !_o1e || typeof _o1e !== 'object') continue;
-_o1a[k] = {};
-for (const [o, v] of Object.entries(_o1e)) if (_ob.has(o)) _o1a[k][o] = _op(v);
+const _o11 = JSON.parse(storage.getItem(STATS_KEY) || '{}');
+if (!_o11 || typeof _o11 !== 'object' || Array.isArray(_o11)) return {};
+const _o19 = {};
+for (const [k, _o1d] of Object.entries(_o11)) {
+if (!_o3.has(k) || !_o1d || typeof _o1d !== 'object') continue;
+_o19[k] = {};
+for (const [o, v] of Object.entries(_o1d)) if (_ob.has(o)) _o19[k][o] = _oo(v);
 }
-return _o1a;
+return _o19;
 } catch { return {}; }
 }
 export function saveStats(storage, stats) {

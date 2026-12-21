@@ -72,7 +72,7 @@ await new Promise((res) => { const _oe = K.modal({ title, testid, body: [h('p', 
 return null;
 }
 const ok = await K.confirm({ title, testid, ok: 'Đồng ý chi phí – cho AI đọc',
-text: costText(_oa, { what }) + ' Ảnh/PDF được gửi tới Google Gemini qua máy chủ của công ty để đọc, không lưu lại trên máy chủ. AI có thể đọc sai – anh/chị soát lại từng số trước khi dùng.' });
+text: costText(_oa, { what }) + ' Ảnh/PDF được gửi tới ' + (_oa && _oa.provider === 'claude_api' ? 'Claude API' : 'Google Gemini') + ' qua máy chủ của công ty để đọc, không lưu lại trên máy chủ. AI có thể đọc sai – anh/chị soát lại từng số trước khi dùng.' });
 if (!ok) return null;
 const _ol = await ctx.ai.run('read_layout', { prompt, images: images.map((_ob) => ({ mime: _ob.mime, b64: _ob.b64 })), json: true, provider: 'gemini', feature: 'g5_map_read', confirmed: true });
 return { text: String((_ol && (_ol.text ?? _ol)) || ''), cost_usd: Number(_ol && _ol.cost_usd) || 0, model: (_ol && _ol.model) || '' };
